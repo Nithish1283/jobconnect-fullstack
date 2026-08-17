@@ -1,0 +1,2 @@
+:root{--bg:#f7f8fb;--text:#111827}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
