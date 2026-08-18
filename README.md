@@ -12,6 +12,7 @@ JobConnect is a premium, high-fidelity fullstack job portal application built to
 * **Double Dashboards**:
   * **Candidate Profile**: Search/filter jobs by type/experience/salary, save bookmarks, submit resume URLs + cover letters, and track application statuses.
   * **Employer Profile**: Post new job listings, track active listings, and manage candidate responses (shortlist, accept, reject) in real-time.
+* **Direct External Redirects**: External job listings from LinkedIn, Naukri, and Indeed show colorful indicator badges. Clicking anywhere on these cards or titles immediately opens the original listing in a new browser tab.
 * **Offline Fallback Mode**: The React client includes a smart fallback layer. If the Spring Boot/MySQL server is offline, the website will **automatically switch to local mock data and local storage**, ensuring the application remains fully functional and testable!
 
 ---
