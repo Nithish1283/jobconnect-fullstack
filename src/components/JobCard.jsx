@@ -67,8 +67,16 @@ function JobCard({ job, onApplyClick }) {
     ? job.company.split(" ").map((w) => w[0]).join("").substring(0, 2).toUpperCase()
     : "JB";
 
+  const handleCardClick = () => {
+    if (job.externalUrl) {
+      window.open(job.externalUrl, "_blank");
+    } else {
+      navigate(`/jobs/${job.id}`);
+    }
+  };
+
   return (
-    <div className="card" style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "16px", cursor: "pointer" }} onClick={() => navigate(`/jobs/${job.id}`)}>
+    <div className="card" style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "16px", cursor: "pointer" }} onClick={handleCardClick}>
       <div className="flex-between">
         <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
           <div style={{
@@ -88,7 +96,15 @@ function JobCard({ job, onApplyClick }) {
           </div>
           <div>
             <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-main)", marginBottom: "2px" }} onClick={(e) => e.stopPropagation()}>
-              <Link to={`/jobs/${job.id}`} style={{ hover: { color: "var(--primary-color)" } }}>{job.title}</Link>
+              {job.externalUrl ? (
+                <a href={job.externalUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-main)", textDecoration: "none" }}>
+                  {job.title}
+                </a>
+              ) : (
+                <Link to={`/jobs/${job.id}`} style={{ hover: { color: "var(--primary-color)" } }}>
+                  {job.title}
+                </Link>
+              )}
             </h4>
             <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", fontWeight: 500, display: "flex", gap: "8px", alignItems: "center" }}>
               {job.company}
@@ -163,14 +179,16 @@ function JobCard({ job, onApplyClick }) {
         paddingTop: "16px",
         marginTop: "4px"
       }}>
-        <Link
-          to={`/jobs/${job.id}`}
-          className="btn btn-secondary btn-small"
-          style={{ flex: 1, textAlign: "center" }}
-          onClick={(e) => e.stopPropagation()}
-        >
-          Details
-        </Link>
+        {!job.externalUrl && (
+          <Link
+            to={`/jobs/${job.id}`}
+            className="btn btn-secondary btn-small"
+            style={{ flex: 1, textAlign: "center" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            Details
+          </Link>
+        )}
         {user?.role !== "employer" && (
           <button
             className={`btn btn-small ${isApplied && !job.externalUrl ? "btn-secondary" : "btn-primary"}`}
