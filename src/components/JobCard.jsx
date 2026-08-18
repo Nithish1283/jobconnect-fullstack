@@ -28,9 +28,23 @@ function JobCard({ job, onApplyClick }) {
     }
   };
 
+  const getExternalSiteName = (url) => {
+    if (!url) return null;
+    if (url.includes("linkedin.com")) return "LinkedIn";
+    if (url.includes("naukri.com")) return "Naukri";
+    if (url.includes("indeed.com")) return "Indeed";
+    if (url.includes("careers.google") || url.includes("careers.")) return "Company Site";
+    return "External Career Site";
+  };
+
   const handleApplyClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
+
+    if (job.externalUrl) {
+      window.open(job.externalUrl, "_blank");
+      return;
+    }
 
     if (!user) {
       navigate("/login");
@@ -76,7 +90,22 @@ function JobCard({ job, onApplyClick }) {
             <h4 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-main)", marginBottom: "2px" }} onClick={(e) => e.stopPropagation()}>
               <Link to={`/jobs/${job.id}`} style={{ hover: { color: "var(--primary-color)" } }}>{job.title}</Link>
             </h4>
-            <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", fontWeight: 500 }}>{job.company}</p>
+            <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", fontWeight: 500, display: "flex", gap: "8px", alignItems: "center" }}>
+              {job.company}
+              {job.externalUrl && (
+                <span style={{
+                  fontSize: "0.7rem",
+                  backgroundColor: "#e0f2fe",
+                  color: "#0369a1",
+                  padding: "1px 8px",
+                  borderRadius: "12px",
+                  fontWeight: "600",
+                  border: "1px solid #bae6fd"
+                }}>
+                  {getExternalSiteName(job.externalUrl)}
+                </span>
+              )}
+            </p>
           </div>
         </div>
         
@@ -144,12 +173,16 @@ function JobCard({ job, onApplyClick }) {
         </Link>
         {user?.role !== "employer" && (
           <button
-            className={`btn btn-small ${isApplied ? "btn-secondary" : "btn-primary"}`}
+            className={`btn btn-small ${isApplied && !job.externalUrl ? "btn-secondary" : "btn-primary"}`}
             style={{ flex: 1 }}
-            disabled={isApplied}
+            disabled={isApplied && !job.externalUrl}
             onClick={handleApplyClick}
           >
-            {isApplied ? "Applied" : "Apply Now"}
+            {isApplied && !job.externalUrl 
+              ? "Applied" 
+              : job.externalUrl 
+                ? `Apply on ${getExternalSiteName(job.externalUrl)} ↗` 
+                : "Apply Now"}
           </button>
         )}
       </div>

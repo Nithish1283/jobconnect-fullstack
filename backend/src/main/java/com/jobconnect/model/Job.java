@@ -39,6 +39,7 @@ public class Job {
 
     private String category;
     private String postedDate;
+    private String externalUrl;
 
     // Constructors
     public Job() {}
@@ -154,5 +155,13 @@ public class Job {
 
     public void setPostedDate(String postedDate) {
         this.postedDate = postedDate;
+    }
+
+    public String getExternalUrl() {
+        return externalUrl;
+    }
+
+    public void setExternalUrl(String externalUrl) {
+        this.externalUrl = externalUrl;
     }
 }

@@ -24,7 +24,8 @@ const jobs = [
       "Collaborate with UX/UI designers and product managers to map feature specifications."
     ],
     category: "tech",
-    postedDate: "2026-08-10"
+    postedDate: "2026-08-10",
+    externalUrl: "https://www.linkedin.com/jobs/view/123456789"
   },
   {
     id: "job-2",
@@ -51,7 +52,8 @@ const jobs = [
       "Work closely with developers to ensure final implementations match design fidelity."
     ],
     category: "design",
-    postedDate: "2026-08-12"
+    postedDate: "2026-08-12",
+    externalUrl: "https://www.naukri.com/job-listings-lead-ui-ux-designer"
   },
   {
     id: "job-3",
@@ -78,7 +80,8 @@ const jobs = [
       "Collaborate with accounting teams to streamline financial reporting workflows."
     ],
     category: "finance",
-    postedDate: "2026-08-14"
+    postedDate: "2026-08-14",
+    externalUrl: "https://www.indeed.com/viewjob?jk=abcdef1234"
   },
   {
     id: "job-4",
@@ -105,7 +108,8 @@ const jobs = [
       "Analyze post-launch feedback metrics to continuously iterate and refine user engagement."
     ],
     category: "product",
-    postedDate: "2026-08-11"
+    postedDate: "2026-08-11",
+    externalUrl: "https://careers.google.com/jobs/results/senior-product-manager"
   },
   {
     id: "job-5",
@@ -159,7 +163,8 @@ const jobs = [
       "Deliver well-structured, testable, and highly documented code."
     ],
     category: "tech",
-    postedDate: "2026-08-08"
+    postedDate: "2026-08-08",
+    externalUrl: "https://www.linkedin.com/jobs/view/987654321"
   },
   {
     id: "job-7",
@@ -186,7 +191,8 @@ const jobs = [
       "Troubleshoot database connections and network issues under tight SLA targets."
     ],
     category: "healthcare",
-    postedDate: "2026-08-09"
+    postedDate: "2026-08-09",
+    externalUrl: "https://www.naukri.com/job-listings-healthcare-sys-admin"
   },
   {
     id: "job-8",
@@ -213,7 +219,8 @@ const jobs = [
       "Mentor team members and coordinate designer assignments based on project schedules."
     ],
     category: "design",
-    postedDate: "2026-08-05"
+    postedDate: "2026-08-05",
+    externalUrl: "https://www.indeed.com/viewjob?jk=xyz789"
   },
   {
     id: "job-9",

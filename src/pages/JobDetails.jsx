@@ -64,8 +64,22 @@ function JobDetails() {
     }
   };
 
-  // Open Apply Modal
+  const getExternalSiteName = (url) => {
+    if (!url) return null;
+    if (url.includes("linkedin.com")) return "LinkedIn";
+    if (url.includes("naukri.com")) return "Naukri";
+    if (url.includes("indeed.com")) return "Indeed";
+    if (url.includes("careers.google") || url.includes("careers.")) return "Company Site";
+    return "External Career Site";
+  };
+
+  // Open Apply Modal or Redirect
   const handleApplyClick = () => {
+    if (job.externalUrl) {
+      window.open(job.externalUrl, "_blank");
+      return;
+    }
+
     if (!user) {
       navigate("/login");
       return;
@@ -82,7 +96,7 @@ function JobDetails() {
   };
 
   // Submit Application
-  const handleApplySubmit = (e) => {
+  const handleApplySubmit = async (e) => {
     e.preventDefault();
     setModalError("");
 
@@ -96,7 +110,7 @@ function JobDetails() {
       return;
     }
 
-    const res = applyJob(job.id, coverLetter, resumeLink);
+    const res = await applyJob(job.id, coverLetter, resumeLink);
     if (res.success) {
       setApplySuccess("Application submitted successfully!");
       setTimeout(() => {
@@ -152,12 +166,16 @@ function JobDetails() {
                 {isSaved ? "♥" : "♡"}
               </button>
               <button
-                className={`btn btn-large ${isApplied ? "btn-secondary" : "btn-primary"}`}
-                disabled={isApplied}
+                className={`btn btn-large ${isApplied && !job.externalUrl ? "btn-secondary" : "btn-primary"}`}
+                disabled={isApplied && !job.externalUrl}
                 onClick={handleApplyClick}
-                style={{ minWidth: "160px" }}
+                style={{ minWidth: "220px" }}
               >
-                {isApplied ? "Applied" : "Apply Now"}
+                {isApplied && !job.externalUrl 
+                  ? "Applied" 
+                  : job.externalUrl 
+                    ? `Apply on ${getExternalSiteName(job.externalUrl)} ↗` 
+                    : "Apply Now"}
               </button>
             </div>
           )}

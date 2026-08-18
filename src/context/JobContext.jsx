@@ -37,6 +37,7 @@ export const JobProvider = ({ children }) => {
       responsibilities: dbJob.responsibilities ? dbJob.responsibilities.split(",").map((r) => r.trim()).filter((r) => r.length > 0) : [],
       category: dbJob.category,
       postedDate: dbJob.postedDate,
+      externalUrl: dbJob.externalUrl,
     };
   };
 
@@ -179,7 +180,8 @@ export const JobProvider = ({ children }) => {
         requirements: jobData.requirements || [],
         responsibilities: jobData.responsibilities || [],
         category: jobData.category,
-        postedDate: new Date().toISOString().split("T")[0]
+        postedDate: new Date().toISOString().split("T")[0],
+        externalUrl: jobData.externalUrl
       };
       
       const updatedJobs = [newLocalJob, ...jobs];

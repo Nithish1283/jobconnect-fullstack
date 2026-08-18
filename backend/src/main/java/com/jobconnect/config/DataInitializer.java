@@ -22,9 +22,19 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // If data already exists, skip seeding
-        if (userRepository.count() > 0 || jobRepository.count() > 0) {
+        // If the database has already been seeded with external links, skip
+        long externalJobsCount = jobRepository.findAll().stream()
+                .filter(j -> j.getExternalUrl() != null)
+                .count();
+        if (externalJobsCount > 0) {
             return;
+        }
+
+        // Clean old seed data if it lacks external URLs
+        if (jobRepository.count() > 0 || userRepository.count() > 0) {
+            System.out.println("Cleaning old database seed to apply new schema...");
+            jobRepository.deleteAll();
+            userRepository.deleteAll();
         }
 
         System.out.println("Seeding default database records for JobConnect (MySQL)...");
@@ -110,7 +120,8 @@ public class DataInitializer implements CommandLineRunner {
             "5+ years of experience building scalable web applications., Proficient in modern JavaScript/TypeScript, React, and server side runtime like Node.js., Experience with relational and non-relational databases (PostgreSQL, MongoDB)., Solid knowledge of cloud infrastructure, specifically AWS or GCP., Excellent communication and collaborative problem-solving skills.",
             "Architect, develop, and maintain clean and robust backend APIs and frontend UI components., Optimize applications for maximum speed, security, and scalability., Mentor junior team members and conduct constructive code reviews., Collaborate with UX/UI designers and product managers to map feature specifications.",
             "tech",
-            "2026-08-10"
+            "2026-08-10",
+            "https://www.linkedin.com/jobs/view/123456789"
         );
 
         createJob(
@@ -125,7 +136,8 @@ public class DataInitializer implements CommandLineRunner {
             "6+ years of UI/UX design experience with a strong portfolio showcasing complex SaaS designs., Mastery of Figma, Sketch, Adobe Creative Suite, and prototyping software., Strong understanding of user-centric design methodologies and responsive grids., Experience leading user research, usability testing, and interpreting analytics., Basic understanding of front-end technologies (HTML/CSS) is a plus.",
             "Drive UX strategy and create visually stunning UI designs from concept to execution., Develop user personas, wireframes, user flows, and interactive prototypes., Establish and scale design systems and pattern libraries for cross-functional usage., Work closely with developers to ensure final implementations match design fidelity.",
             "design",
-            "2026-08-12"
+            "2026-08-12",
+            "https://www.naukri.com/job-listings-lead-ui-ux-designer"
         );
 
         createJob(
@@ -140,7 +152,8 @@ public class DataInitializer implements CommandLineRunner {
             "Bachelor's degree in Finance, Economics, or related quantitative field., 3+ years of experience in corporate finance, investment banking, or financial modeling., Advanced Excel skills (VBA, complex macros, pivot tables) and financial statements comprehension., Strong analytical skills with SQL or Tableau experience for data queries., Detail-oriented with strong business writing skills.",
             "Build and maintain detailed financial forecasting models to analyze market opportunities., Perform monthly and quarterly budget variance analysis and report to executive leadership., Conduct industry competitive research to support strategic investment decisions., Collaborate with accounting teams to streamline financial reporting workflows.",
             "finance",
-            "2026-08-14"
+            "2026-08-14",
+            "https://www.indeed.com/viewjob?jk=abcdef1234"
         );
 
         createJob(
@@ -155,7 +168,8 @@ public class DataInitializer implements CommandLineRunner {
             "5+ years of Product Management experience in a B2B SaaS environment., Proven track record of launching successful software products from concept to market., Expertise in Agile/Scrum methodologies, writing user stories, and managing backlog backlog., Strong quantitative analysis skills (Amplitude, Google Analytics, SQL)., Outstanding presentation skills and ability to align diverse stakeholders.",
             "Define product vision, strategy, and execute the roadmap based on user feedback and metrics., Write comprehensive PRDs, wireframe ideas, and run sprint planning with engineering leaders., Conduct competitive market analyses and coordinate with marketing on product launch campaigns., Analyze post-launch feedback metrics to continuously iterate and refine user engagement.",
             "product",
-            "2026-08-11"
+            "2026-08-11",
+            "https://careers.google.com/jobs/results/senior-product-manager"
         );
 
         createJob(
@@ -185,7 +199,8 @@ public class DataInitializer implements CommandLineRunner {
             "3+ years building and deploying React Native apps to App Store and Google Play., Proficient in JavaScript/TypeScript, React state management (Redux, Zustand), and React Hooks., Experience bridging native Objective-C/Swift or Java/Kotlin code., Strong debugging and profiling skills for mobile memory leaks or UI lags., Ability to work independently in a remote git workflow.",
             "Build fluid, custom UI screens and native interactions based on mobile designs., Integrate RESTful web APIs and manage local synchronization states., Diagnose bottlenecks and optimize mobile app launch and rendering performance., Deliver well-structured, testable, and highly documented code.",
             "tech",
-            "2026-08-08"
+            "2026-08-08",
+            "https://www.linkedin.com/jobs/view/987654321"
         );
 
         createJob(
@@ -200,7 +215,8 @@ public class DataInitializer implements CommandLineRunner {
             "Bachelor's degree in IT, Computer Science, or equivalent certificates., 3+ years managing Linux (Ubuntu/CentOS) server environments in production., Good understanding of networking (DNS, SSL, VPN, firewalls) and containerization (Docker)., Knowledge of HIPAA security guidelines and healthcare data safety standards., Scripting skills in Bash or Python for routine automation tasks.",
             "Maintain server uptime, system backups, and deploy patches across production clusters., Enforce rigorous system security guidelines and coordinate regular audit controls., Support development teams with CI/CD deployment pipelines (GitHub Actions)., Troubleshoot database connections and network issues under tight SLA targets.",
             "healthcare",
-            "2026-08-09"
+            "2026-08-09",
+            "https://www.naukri.com/job-listings-healthcare-sys-admin"
         );
 
         createJob(
@@ -215,7 +231,8 @@ public class DataInitializer implements CommandLineRunner {
             "8+ years of experience in agency art direction or creative role., Stellar portfolio displaying multi-disciplinary projects (web, print, spatial, video)., Excellent management skills with experience nurturing designers and writers., Proven ability to pitch and present creative concepts to executive clients., Comprehensive knowledge of typography, interactive design, and video production.",
             "Provide high-level art direction and strategic vision on all brand design accounts., Lead brainstorming sessions and supervise creative projects from brief to delivery., Build client relationships and present initial concept ideas with confidence., Mentor team members and coordinate designer assignments based on project schedules.",
             "design",
-            "2026-08-05"
+            "2026-08-05",
+            "https://www.indeed.com/viewjob?jk=xyz789"
         );
 
         createJob(
@@ -270,6 +287,13 @@ public class DataInitializer implements CommandLineRunner {
             String title, User employer, String location, String type, String experience,
             String salary, String skills, String description, String requirements,
             String responsibilities, String category, String postedDate) {
+        createJob(title, employer, location, type, experience, salary, skills, description, requirements, responsibilities, category, postedDate, null);
+    }
+
+    private void createJob(
+            String title, User employer, String location, String type, String experience,
+            String salary, String skills, String description, String requirements,
+            String responsibilities, String category, String postedDate, String externalUrl) {
         
         Job job = new Job();
         job.setTitle(title);
@@ -285,6 +309,7 @@ public class DataInitializer implements CommandLineRunner {
         job.setResponsibilities(responsibilities);
         job.setCategory(category);
         job.setPostedDate(postedDate);
+        job.setExternalUrl(externalUrl);
         jobRepository.save(job);
     }
 }

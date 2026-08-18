@@ -75,6 +75,7 @@ public class JobController {
         job.setResponsibilities(request.getResponsibilities() != null ? String.join(", ", request.getResponsibilities()) : "");
         job.setCategory(request.getCategory());
         job.setPostedDate(new java.text.SimpleDateFormat("yyyy-MM-dd").format(new Date()));
+        job.setExternalUrl(request.getExternalUrl());
 
         Job savedJob = jobRepository.save(job);
         
@@ -96,6 +97,7 @@ public class JobController {
         private String[] requirements;
         private String[] responsibilities;
         private String category;
+        private String externalUrl;
 
         public String getTitle() { return title; }
         public void setTitle(String title) { this.title = title; }
@@ -117,5 +119,7 @@ public class JobController {
         public void setResponsibilities(String[] responsibilities) { this.responsibilities = responsibilities; }
         public String getCategory() { return category; }
         public void setCategory(String category) { this.category = category; }
+        public String getExternalUrl() { return externalUrl; }
+        public void setExternalUrl(String externalUrl) { this.externalUrl = externalUrl; }
     }
 }
