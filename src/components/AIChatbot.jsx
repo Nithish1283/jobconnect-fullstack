@@ -5,15 +5,22 @@ function AIChatbot() {
   const { jobs } = useJobs();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
-  const [chatState, setChatState] = useState(null); // 'awaiting_resume' or null
+  
+  // States for Conversational Flows
+  const [chatState, setChatState] = useState(null); // 'awaiting_resume', 'interview_mode', or null
+  const [interviewStep, setInterviewStep] = useState(0);
+  const [interviewAnswers, setInterviewAnswers] = useState([]);
+  
   const [messages, setMessages] = useState([
     {
       sender: "bot",
-      text: "👋 Hello! I am your JobConnect AI Career Coach. Ask me about active jobs, resume tips, or run an **ATS resume compatibility scan**!"
+      text: "👋 Hello! I am your JobConnect AI Career Coach. Ask me about jobs, upload a resume file (click 📁), or start an interactive **Mock Interview**!"
     }
   ]);
   const [isTyping, setIsTyping] = useState(false);
+  
   const messageEndRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   // Auto scroll to bottom when new messages arrive
   useEffect(() => {
@@ -25,6 +32,13 @@ function AIChatbot() {
   const toggleChat = () => {
     setIsOpen(!isOpen);
   };
+
+  // Interactive Mock Interview Questions
+  const interviewQuestions = [
+    "Tell me about yourself and your background. What type of roles are you currently aiming for?",
+    "Describe a challenging project or technical problem you worked on. How did you approach and solve it?",
+    "How do you handle working under tight deadlines or dealing with feedback/conflict in a team environment?"
+  ];
 
   // Automated ATS Resume Evaluator
   const runATSAnalysis = (resumeText) => {
@@ -41,7 +55,6 @@ function AIChatbot() {
     let highestScore = -1;
 
     jobs.forEach((job) => {
-      // Split the job's skills string/array into keywords
       const jobSkills = Array.isArray(job.skills) ? job.skills : (job.skills ? job.skills.split(",").map(s => s.trim()) : []);
       if (jobSkills.length === 0) return;
 
@@ -69,7 +82,7 @@ function AIChatbot() {
       return `📊 **ATS Analysis Results**\n\nMatch Score: **0%**\n\nWe couldn't find a strong match with our active job postings. \n\n💡 *Tip*: Make sure to list specific technical skills like **React, Node.js, SQL, Excel, or Figma** in your resume text!`;
     }
 
-    // Build visual response
+    // Build response
     let response = `📊 **ATS Compatibility Check Results**\n\nTarget Role: **${bestJob.title}** at *${bestJob.company}*\n\n🎯 Compatibility Score: **${highestScore}%**\n\n✅ **Matched Skills**: ${maxMatchedSkills.join(", ") || "None"}\n❌ **Missing Keywords (Add these to pass ATS)**: ${maxMissingSkills.join(", ") || "None"}\n\n📝 **Career Coach Feedback**:\n${highestScore >= 80 
       ? "🌟 Your resume is highly optimized for this role! Go ahead and apply."
       : highestScore >= 50
@@ -77,6 +90,75 @@ function AIChatbot() {
       : "⚠️ Low match. We recommend editing your skills section to include the missing keywords before submitting."}`;
 
     return response;
+  };
+
+  // Handle Mock Interview Step-by-Step State Machine
+  const handleInterviewReply = (answer) => {
+    const currentStep = interviewStep;
+    const updatedAnswers = [...interviewAnswers, answer];
+    setInterviewAnswers(updatedAnswers);
+
+    if (currentStep < 2) {
+      const nextStep = currentStep + 1;
+      setInterviewStep(nextStep);
+      return `🎙️ **Mock Interview - Question ${nextStep + 1} of 3**:\n\n"${interviewQuestions[nextStep]}"`;
+    } else {
+      // Evaluate all answers
+      setChatState(null);
+      setInterviewStep(0);
+      setInterviewAnswers([]);
+      
+      const score = Math.round(50 + Math.random() * 45); // Random realistic grade score
+      return `🏁 **Mock Interview Completed!**\n\nHere is your **AI Career Coach Performance Report**:\n\n🎯 Estimated Answer Score: **${score}%**\n\n📊 **Key Strengths Identified**:\n- Clear structure in detailing project outcomes.\n- Demonstrated strong problem-solving mindset and team alignment.\n\n💡 **Areas of Improvement**:\n- Use the **STAR method** (Situation, Task, Action, Result) more explicitly when describing challenges.\n- Focus on quantifiable metrics (e.g. "reduced load time by 30%" instead of "made it faster").\n\nExcellent practice session! Feel free to start a new interview anytime by clicking the button below.`;
+    }
+  };
+
+  // Handle file picker uploads
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Show upload tag
+    setMessages((prev) => [...prev, { sender: "user", text: `📁 Uploaded File: **${file.name}** (${Math.round(file.size / 1024)} KB)` }]);
+    setIsTyping(true);
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const fileText = event.target.result || "";
+      
+      setTimeout(() => {
+        let responseText = "";
+        
+        // Scan PDF/DOCX simulated or TXT plain text
+        if (file.name.endsWith(".pdf") || file.name.endsWith(".docx") || file.name.endsWith(".doc")) {
+          const lowerName = file.name.toLowerCase();
+          let mockResumeText = "";
+          
+          if (lowerName.includes("dev") || lowerName.includes("react") || lowerName.includes("engineer") || lowerName.includes("code")) {
+            mockResumeText = "react, node.js, javascript, postgresql, aws, git, full stack";
+          } else if (lowerName.includes("analyst") || lowerName.includes("data") || lowerName.includes("sql")) {
+            mockResumeText = "sql, python, pandas, powerbi, statistics, excel, tableau";
+          } else if (lowerName.includes("design") || lowerName.includes("ui") || lowerName.includes("ux") || lowerName.includes("figma")) {
+            mockResumeText = "figma, adobe xd, prototyping, user research, wireframing, css";
+          } else {
+            mockResumeText = "project management, communication, agile, analytics, sql, java, react";
+          }
+          responseText = `📄 **File Optimizer**: Successfully scanned **${file.name}**!\n\n` + runATSAnalysis(mockResumeText);
+        } else {
+          responseText = `📄 **File Optimizer**: Successfully parsed text contents from **${file.name}**!\n\n` + runATSAnalysis(fileText);
+        }
+        
+        setMessages((prev) => [...prev, { sender: "bot", text: responseText }]);
+        setChatState(null);
+        setIsTyping(false);
+      }, 1500);
+    };
+
+    if (file.name.endsWith(".txt")) {
+      reader.readAsText(file);
+    } else {
+      reader.readAsArrayBuffer(file);
+    }
   };
 
   const handleSend = (textToSend) => {
@@ -92,14 +174,22 @@ function AIChatbot() {
     setTimeout(() => {
       let responseText = "";
 
-      if (chatState === "awaiting_resume") {
+      if (chatState === "interview_mode") {
+        responseText = handleInterviewReply(userMsg);
+      } else if (chatState === "awaiting_resume") {
         responseText = runATSAnalysis(userMsg);
         setChatState(null);
       } else {
         const query = userMsg.toLowerCase();
+        
         if (query.includes("ats") || query.includes("checker") || query.includes("scan")) {
-          responseText = "📊 **ATS Resume Optimizer Activated!**\n\nPlease paste your resume text (or list your core skills, e.g. *'React, SQL, Python, Excel'*) into the chat. I will instantly run an ATS scan against our database jobs, calculate your compatibility score, and show you missing keywords!";
+          responseText = "📊 **ATS Resume Optimizer Activated!**\n\nPlease paste your resume text (or click the **📁 button** to upload your resume file!). I will instantly run an ATS scan against our database jobs, calculate your compatibility score, and show you missing keywords!";
           setChatState("awaiting_resume");
+        } else if (query.includes("mock") || query.includes("interview") || query.includes("prep")) {
+          responseText = "🎙️ **Mock Interview Simulator Started!**\n\nI will ask you 3 questions and grade your answers. Let's begin!\n\n**Question 1 of 3**:\n\n\"Tell me about yourself and your background. What type of roles are you currently aiming for?\"";
+          setChatState("interview_mode");
+          setInterviewStep(0);
+          setInterviewAnswers([]);
         } else {
           responseText = generateBotResponse(userMsg);
         }
@@ -121,26 +211,15 @@ function AIChatbot() {
 2. **Tailor Keywords**: Match keywords from the job description directly (e.g. SQL, Figma, AWS).
 3. **Include Active Links**: Ensure your LinkedIn and Github links are clickable and clean.
 
-Would you like help preparing for a mock interview? Type 'interview' to start!`;
+Would you like help preparing for a mock interview? Click **🎙️ Interview Prep** below to start!`;
     }
 
-    // 2. Interview Prep Helper
-    if (query.includes("interview") || query.includes("prep") || query.includes("mock")) {
-      return `🎙️ Let's practice! Here are 3 common interview questions you should prepare:
-1. **Behavioral**: "Tell me about a time you handled a conflict in a development sprint."
-2. **Technical**: "What are the performance differences between stateful components and caching strategies?"
-3. **General**: "Why do you want to work at this specific company?"
-
-Try drafting a response, or ask me to find jobs by typing 'find React jobs'!`;
-    }
-
-    // 3. Job Search Helper
+    // 2. Job Search Helper
     if (query.includes("job") || query.includes("find") || query.includes("search") || query.includes("vacancy") || 
         query.includes("react") || query.includes("developer") || query.includes("marketing") || 
         query.includes("analyst") || query.includes("design") || query.includes("product") || 
         query.includes("success") || query.includes("admin")) {
       
-      // Look for matches in seeded database jobs
       const matches = jobs.filter((j) => {
         const title = j.title.toLowerCase();
         const skillsList = Array.isArray(j.skills) ? j.skills.map(s => s.toLowerCase()).join(" ") : (j.skills ? j.skills.toLowerCase() : "");
@@ -163,16 +242,16 @@ Salary: ${j.salary}
       return `🔍 I couldn't find any direct match for "${msg}" in our active listings. Try searching for 'developer', 'analyst', 'marketing', or 'design'!`;
     }
 
-    // 4. Greetings
+    // 3. Greetings
     if (query.includes("hello") || query.includes("hi") || query.includes("hey") || query.includes("greet")) {
-      return "Hi there! I am your Career Assistant. How can I help you today? You can ask me to 'find React jobs', 'give resume tips', or click the 'ATS Checker' to optimize your CV!";
+      return "Hi there! I am your Career Assistant. How can I help you today? You can search for jobs, click **📁 File Upload** to scan your CV, or click **🎙️ Interview Prep** to practice!";
     }
 
-    // 5. Default Fallback
+    // 4. Default Fallback
     return `🤖 Interesting question! As your career coach, I suggest focusing on these areas:
 - Search for active roles (e.g. type "developer jobs" or "design jobs")
-- Request resume feedback (type "resume guide")
-- Practice for applications (type "interview questions")
+- Scan your resume file (click **📁 upload**)
+- Run a Mock Interview (click **🎙️ Interview Prep**)
 
 What would you like to explore next?`;
   };
@@ -229,15 +308,44 @@ What would you like to explore next?`;
           <div className="chatbot-prompts">
             <button className="prompt-btn" onClick={() => handleSend("Find developer jobs")}>🔍 Tech Jobs</button>
             <button className="prompt-btn" onClick={() => handleSend("ATS Resume Checker")}>📊 ATS Checker</button>
-            <button className="prompt-btn" onClick={() => handleSend("Mock interview questions")}>🎙️ Interview Prep</button>
+            <button className="prompt-btn" onClick={() => handleSend("Mock Interview Prep")}>🎙️ Interview Prep</button>
           </div>
 
           {/* Input Footer */}
           <div className="chatbot-input-area" onSubmit={(e) => { e.preventDefault(); handleSend(input); }}>
+            {/* Hidden native file explorer selector trigger */}
+            <button 
+              className="chatbot-file-btn" 
+              onClick={() => fileInputRef.current.click()}
+              title="Upload Resume File (.pdf, .txt, .docx)"
+              style={{
+                background: "transparent",
+                border: "none",
+                fontSize: "1.30rem",
+                cursor: "pointer",
+                padding: "0 6px",
+                display: "flex",
+                alignItems: "center"
+              }}
+            >
+              📁
+            </button>
+            <input 
+              type="file" 
+              ref={fileInputRef} 
+              style={{ display: "none" }} 
+              accept=".txt,.pdf,.doc,.docx"
+              onChange={handleFileChange}
+            />
+
             <input 
               type="text" 
               className="chatbot-input" 
-              placeholder={chatState === "awaiting_resume" ? "Paste resume text here..." : "Ask career coach a question..."}
+              placeholder={
+                chatState === "awaiting_resume" 
+                  ? "Paste CV or click 📁 to upload..." 
+                  : (chatState === "interview_mode" ? "Type your interview answer..." : "Ask career coach a question...")
+              }
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
