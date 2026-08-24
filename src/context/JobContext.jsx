@@ -78,7 +78,12 @@ export const JobProvider = ({ children }) => {
     } catch (error) {
       console.warn("Spring Boot backend offline. Falling back to local storage.", error);
       
-      const storedJobs = storage.get("jobconnect_jobs");
+      let storedJobs = storage.get("jobconnect_jobs");
+      // Self-healing: if storedJobs has old dead view links, reset cache to load fresh initialJobs
+      if (storedJobs && storedJobs.some(j => j.externalUrl && j.externalUrl.includes("/jobs/view/"))) {
+        storedJobs = null;
+      }
+      
       if (!storedJobs || storedJobs.length === 0) {
         storage.set("jobconnect_jobs", initialJobs);
         setJobs(initialJobs);

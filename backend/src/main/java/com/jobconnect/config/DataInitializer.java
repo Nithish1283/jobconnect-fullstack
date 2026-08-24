@@ -22,20 +22,10 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // If the database has already been seeded with all 10 external links, skip
-        long externalJobsCount = jobRepository.findAll().stream()
-                .filter(j -> j.getExternalUrl() != null)
-                .count();
-        if (externalJobsCount >= 10) {
-            return;
-        }
-
-        // Clean old seed data if it lacks external URLs
-        if (jobRepository.count() > 0 || userRepository.count() > 0) {
-            System.out.println("Cleaning old database seed to apply new schema...");
-            jobRepository.deleteAll();
-            userRepository.deleteAll();
-        }
+        // Always clean and re-seed on startup to keep data fresh with new search links and dates
+        System.out.println("Cleaning old database seed to apply recent jobs and active search URLs...");
+        jobRepository.deleteAll();
+        userRepository.deleteAll();
 
         System.out.println("Seeding default database records for JobConnect (MySQL)...");
 
