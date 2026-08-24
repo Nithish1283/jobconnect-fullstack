@@ -136,7 +136,8 @@ const jobs = [
       "Perform A/B tests on landing pages to systematically increase conversion rates."
     ],
     category: "marketing",
-    postedDate: "2026-08-15"
+    postedDate: "2026-08-15",
+    externalUrl: "https://www.naukri.com/job-listings-digital-marketing-specialist"
   },
   {
     id: "job-6",
@@ -247,7 +248,8 @@ const jobs = [
       "Collaborate with operations teams to document data requirements."
     ],
     category: "tech",
-    postedDate: "2026-08-16"
+    postedDate: "2026-08-16",
+    externalUrl: "https://www.linkedin.com/jobs/view/junior-data-analyst-pune"
   },
   {
     id: "job-10",
@@ -274,7 +276,8 @@ const jobs = [
       "Achieve quarterly targets for account expansion and contract renewals."
     ],
     category: "support",
-    postedDate: "2026-08-13"
+    postedDate: "2026-08-13",
+    externalUrl: "https://www.indeed.com/viewjob?jk=customer-success-101"
   }
 ];
 

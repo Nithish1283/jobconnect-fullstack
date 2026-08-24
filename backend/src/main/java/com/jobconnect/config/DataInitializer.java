@@ -22,11 +22,11 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        // If the database has already been seeded with external links, skip
+        // If the database has already been seeded with all 10 external links, skip
         long externalJobsCount = jobRepository.findAll().stream()
                 .filter(j -> j.getExternalUrl() != null)
                 .count();
-        if (externalJobsCount > 0) {
+        if (externalJobsCount >= 10) {
             return;
         }
 
@@ -184,7 +184,8 @@ public class DataInitializer implements CommandLineRunner {
             "3+ years of hands-on digital marketing experience (agency side preferred)., Certified in Google Analytics and Google Ads, with proven ROI optimization histories., Deep understanding of SEO practices, backlink strategies, and keyword tools., Excellent copywriting skills and a creative eye for social media ad creatives., Familiarity with marketing automation tools (HubSpot, Mailchimp).",
             "Plan, launch, and manage multi-channel paid search and paid social advertising campaigns., Write engaging ad copies and brief designer teams on visual assets required., Monitor analytics dashboards to compile weekly performance reports for clients., Perform A/B tests on landing pages to systematically increase conversion rates.",
             "marketing",
-            "2026-08-15"
+            "2026-08-15",
+            "https://www.naukri.com/job-listings-digital-marketing-specialist"
         );
 
         createJob(
@@ -247,7 +248,8 @@ public class DataInitializer implements CommandLineRunner {
             "Degree in Statistics, Mathematics, Business Analytics, or bootcamp graduate., Solid knowledge of SQL (joins, subqueries, group by operations)., Basic python scripting skills (Pandas, Numpy) for data cleaning., Familiarity with data visualization platforms (PowerBI, Tableau, or Metabase)., Strong analytical curiosity and communication skills.",
             "Query datasets and compile routine reports on product usage and user signup metrics., Build and maintain user-friendly reports and dashboards in PowerBI., Assist in cleaning and prepping unstructured data for statistical modeling., Collaborate with operations teams to document data requirements.",
             "tech",
-            "2026-08-16"
+            "2026-08-16",
+            "https://www.linkedin.com/jobs/view/junior-data-analyst-pune"
         );
 
         createJob(
@@ -262,7 +264,8 @@ public class DataInitializer implements CommandLineRunner {
             "2+ years of experience in Customer Success or Account Management inside SaaS companies., Excellent active listening, writing, and presentation capabilities., Experience with CRM tools (Salesforce) and ticket desks (Zendesk, Intercom)., Empathetic nature with strong technical problem-solving capabilities., Familiarity with medical software workflows is a strong plus.",
             "Manage client onboarding, helping clinical personnel configure the software settings., Address escalated system questions and coordinate resolution with technical support., Analyze user health metrics to identify account churn risks and organize training., Achieve quarterly targets for account expansion and contract renewals.",
             "support",
-            "2026-08-13"
+            "2026-08-13",
+            "https://www.indeed.com/viewjob?jk=customer-success-101"
         );
 
         System.out.println("JobConnect database seeding complete!");

@@ -17,6 +17,31 @@ JobConnect is a premium, high-fidelity fullstack job portal application built to
 
 ---
 
+## 🌟 Deep-Dive Features
+
+### 👤 Candidate Workspace & Portal
+* **Advanced Search & Filtering**: Real-time filtering system based on job type (Full-time, Part-time, Contract, Remote), experience level, and a custom range slider calibrated for Indian Rupees (₹).
+* **Application Tracker**: A clean list showing all submitted applications, date of application, job details, and real-time status badges (`Pending`, `Shortlisted`, `Accepted`, `Rejected`).
+* **Easy Applying & Resumes**: Quick application form requiring a resume link and an optional cover letter. The backend validation prevents duplicate applications to the same job.
+* **Job Bookmarking**: A dedicated "Saved Jobs" page allowing candidates to bookmark listings and apply later.
+
+### 🏢 Employer Management Console
+* **Intuitive Job Publisher**: A multi-field job posting form specifying job roles, specific categories (Tech, Design, Marketing, etc.), local Indian hubs, custom INR packages, required skills, and custom contact details.
+* **Candidate Response Center**: View every candidate application submitted for posted jobs. Read cover letters and view resumes directly.
+* **One-Click Application Decisions**: Quick action buttons for employers to update application statuses. These updates reflect immediately on the candidate's dashboard.
+* **Listings Control**: Full CRUD capability enabling employers to edit details of existing listings or remove inactive jobs.
+
+### ⚡ Hybrid Online/Offline Architecture
+* **Intelligent Network Detection**: The React frontend context detects server status on application mount.
+* **Graceful Fallback Mode**: If the Spring Boot / MySQL server is unreachable, it seamlessly mounts a complete client-side simulation using pre-defined seed data and `localStorage`, keeping the app fully testable.
+* **Session Persistence**: Simulates user authentication session variables dynamically to ensure seamless flow testing.
+
+### 🌏 Localized Indian Market Context
+* **Indian Tech Hub Seeding**: Pre-loaded locations targeting major tech centers like Bengaluru, Mumbai, Chennai, Noida, Gurugram, and Pune.
+* **Currency Formatting**: All salary structures are formatted to reflect Indian numbering conventions (e.g. ₹12,00,000 for 12 Lakhs) for localized enterprise hiring context.
+
+---
+
 ## 🛠️ Technology Stack
 
 | Layer | Technologies Used |

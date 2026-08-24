@@ -11,10 +11,12 @@ import "./styles/jobs.css";
 import "./styles/jobDetails.css";
 import "./styles/dashboard.css";
 import "./styles/auth.css";
+import "./styles/chatbot.css";
 
 // Import Components
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import AIChatbot from "./components/AIChatbot";
 
 // Import Pages
 import Home from "./pages/Home";
@@ -49,6 +51,7 @@ function App() {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
+            <AIChatbot />
             <Footer />
           </div>
         </Router>
