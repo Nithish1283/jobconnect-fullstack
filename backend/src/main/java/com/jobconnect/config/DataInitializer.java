@@ -2,6 +2,7 @@ package com.jobconnect.config;
 
 import com.jobconnect.model.Job;
 import com.jobconnect.model.User;
+import com.jobconnect.repository.ApplicationRepository;
 import com.jobconnect.repository.JobRepository;
 import com.jobconnect.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,10 +21,14 @@ public class DataInitializer implements CommandLineRunner {
     @Autowired
     private JobRepository jobRepository;
 
+    @Autowired
+    private ApplicationRepository applicationRepository;
+
     @Override
     public void run(String... args) throws Exception {
         // Always clean and re-seed on startup to keep data fresh with new search links and dates
         System.out.println("Cleaning old database seed to apply recent jobs and active search URLs...");
+        applicationRepository.deleteAll();
         jobRepository.deleteAll();
         userRepository.deleteAll();
 
