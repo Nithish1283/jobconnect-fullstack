@@ -24,8 +24,8 @@ const jobs = [
       "Collaborate with UX/UI designers and product managers to map feature specifications."
     ],
     category: "tech",
-    postedDate: "2026-08-10",
-    externalUrl: "https://www.linkedin.com/jobs/view/123456789"
+    postedDate: "2026-08-24",
+    externalUrl: "https://www.linkedin.com/jobs/search/?keywords=Senior%20Full%20Stack%20Engineer"
   },
   {
     id: "job-2",
@@ -52,8 +52,8 @@ const jobs = [
       "Work closely with developers to ensure final implementations match design fidelity."
     ],
     category: "design",
-    postedDate: "2026-08-12",
-    externalUrl: "https://www.naukri.com/job-listings-lead-ui-ux-designer"
+    postedDate: "2026-08-24",
+    externalUrl: "https://www.naukri.com/lead-ui-ux-designer-jobs"
   },
   {
     id: "job-3",
@@ -80,8 +80,8 @@ const jobs = [
       "Collaborate with accounting teams to streamline financial reporting workflows."
     ],
     category: "finance",
-    postedDate: "2026-08-14",
-    externalUrl: "https://www.indeed.com/viewjob?jk=abcdef1234"
+    postedDate: "2026-08-23",
+    externalUrl: "https://www.indeed.com/q-Financial-Analyst-jobs.html"
   },
   {
     id: "job-4",
@@ -108,8 +108,8 @@ const jobs = [
       "Analyze post-launch feedback metrics to continuously iterate and refine user engagement."
     ],
     category: "product",
-    postedDate: "2026-08-11",
-    externalUrl: "https://careers.google.com/jobs/results/senior-product-manager"
+    postedDate: "2026-08-23",
+    externalUrl: "https://careers.google.com/jobs/results/?q=Senior%20Product%20Manager"
   },
   {
     id: "job-5",
@@ -136,8 +136,8 @@ const jobs = [
       "Perform A/B tests on landing pages to systematically increase conversion rates."
     ],
     category: "marketing",
-    postedDate: "2026-08-15",
-    externalUrl: "https://www.naukri.com/job-listings-digital-marketing-specialist"
+    postedDate: "2026-08-22",
+    externalUrl: "https://www.naukri.com/digital-marketing-specialist-jobs"
   },
   {
     id: "job-6",
@@ -164,8 +164,8 @@ const jobs = [
       "Deliver well-structured, testable, and highly documented code."
     ],
     category: "tech",
-    postedDate: "2026-08-08",
-    externalUrl: "https://www.linkedin.com/jobs/view/987654321"
+    postedDate: "2026-08-22",
+    externalUrl: "https://www.linkedin.com/jobs/search/?keywords=React%20Native%20Developer"
   },
   {
     id: "job-7",
@@ -192,8 +192,8 @@ const jobs = [
       "Troubleshoot database connections and network issues under tight SLA targets."
     ],
     category: "healthcare",
-    postedDate: "2026-08-09",
-    externalUrl: "https://www.naukri.com/job-listings-healthcare-sys-admin"
+    postedDate: "2026-08-21",
+    externalUrl: "https://www.naukri.com/healthcare-system-administrator-jobs"
   },
   {
     id: "job-8",
@@ -220,8 +220,8 @@ const jobs = [
       "Mentor team members and coordinate designer assignments based on project schedules."
     ],
     category: "design",
-    postedDate: "2026-08-05",
-    externalUrl: "https://www.indeed.com/viewjob?jk=xyz789"
+    postedDate: "2026-08-21",
+    externalUrl: "https://www.indeed.com/q-Creative-Director-jobs.html"
   },
   {
     id: "job-9",
@@ -248,8 +248,8 @@ const jobs = [
       "Collaborate with operations teams to document data requirements."
     ],
     category: "tech",
-    postedDate: "2026-08-16",
-    externalUrl: "https://www.linkedin.com/jobs/view/junior-data-analyst-pune"
+    postedDate: "2026-08-20",
+    externalUrl: "https://www.linkedin.com/jobs/search/?keywords=Junior%20Data%20Analyst"
   },
   {
     id: "job-10",
@@ -276,8 +276,8 @@ const jobs = [
       "Achieve quarterly targets for account expansion and contract renewals."
     ],
     category: "support",
-    postedDate: "2026-08-13",
-    externalUrl: "https://www.indeed.com/viewjob?jk=customer-success-101"
+    postedDate: "2026-08-20",
+    externalUrl: "https://www.indeed.com/q-Customer-Success-Manager-jobs.html"
   }
 ];
 

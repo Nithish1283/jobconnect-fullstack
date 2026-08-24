@@ -120,8 +120,8 @@ public class DataInitializer implements CommandLineRunner {
             "5+ years of experience building scalable web applications., Proficient in modern JavaScript/TypeScript, React, and server side runtime like Node.js., Experience with relational and non-relational databases (PostgreSQL, MongoDB)., Solid knowledge of cloud infrastructure, specifically AWS or GCP., Excellent communication and collaborative problem-solving skills.",
             "Architect, develop, and maintain clean and robust backend APIs and frontend UI components., Optimize applications for maximum speed, security, and scalability., Mentor junior team members and conduct constructive code reviews., Collaborate with UX/UI designers and product managers to map feature specifications.",
             "tech",
-            "2026-08-10",
-            "https://www.linkedin.com/jobs/view/123456789"
+            "2026-08-24",
+            "https://www.linkedin.com/jobs/search/?keywords=Senior%20Full%20Stack%20Engineer"
         );
 
         createJob(
@@ -136,8 +136,8 @@ public class DataInitializer implements CommandLineRunner {
             "6+ years of UI/UX design experience with a strong portfolio showcasing complex SaaS designs., Mastery of Figma, Sketch, Adobe Creative Suite, and prototyping software., Strong understanding of user-centric design methodologies and responsive grids., Experience leading user research, usability testing, and interpreting analytics., Basic understanding of front-end technologies (HTML/CSS) is a plus.",
             "Drive UX strategy and create visually stunning UI designs from concept to execution., Develop user personas, wireframes, user flows, and interactive prototypes., Establish and scale design systems and pattern libraries for cross-functional usage., Work closely with developers to ensure final implementations match design fidelity.",
             "design",
-            "2026-08-12",
-            "https://www.naukri.com/job-listings-lead-ui-ux-designer"
+            "2026-08-24",
+            "https://www.naukri.com/lead-ui-ux-designer-jobs"
         );
 
         createJob(
@@ -152,8 +152,8 @@ public class DataInitializer implements CommandLineRunner {
             "Bachelor's degree in Finance, Economics, or related quantitative field., 3+ years of experience in corporate finance, investment banking, or financial modeling., Advanced Excel skills (VBA, complex macros, pivot tables) and financial statements comprehension., Strong analytical skills with SQL or Tableau experience for data queries., Detail-oriented with strong business writing skills.",
             "Build and maintain detailed financial forecasting models to analyze market opportunities., Perform monthly and quarterly budget variance analysis and report to executive leadership., Conduct industry competitive research to support strategic investment decisions., Collaborate with accounting teams to streamline financial reporting workflows.",
             "finance",
-            "2026-08-14",
-            "https://www.indeed.com/viewjob?jk=abcdef1234"
+            "2026-08-23",
+            "https://www.indeed.com/q-Financial-Analyst-jobs.html"
         );
 
         createJob(
@@ -168,8 +168,8 @@ public class DataInitializer implements CommandLineRunner {
             "5+ years of Product Management experience in a B2B SaaS environment., Proven track record of launching successful software products from concept to market., Expertise in Agile/Scrum methodologies, writing user stories, and managing backlog backlog., Strong quantitative analysis skills (Amplitude, Google Analytics, SQL)., Outstanding presentation skills and ability to align diverse stakeholders.",
             "Define product vision, strategy, and execute the roadmap based on user feedback and metrics., Write comprehensive PRDs, wireframe ideas, and run sprint planning with engineering leaders., Conduct competitive market analyses and coordinate with marketing on product launch campaigns., Analyze post-launch feedback metrics to continuously iterate and refine user engagement.",
             "product",
-            "2026-08-11",
-            "https://careers.google.com/jobs/results/senior-product-manager"
+            "2026-08-23",
+            "https://careers.google.com/jobs/results/?q=Senior%20Product%20Manager"
         );
 
         createJob(
@@ -184,8 +184,8 @@ public class DataInitializer implements CommandLineRunner {
             "3+ years of hands-on digital marketing experience (agency side preferred)., Certified in Google Analytics and Google Ads, with proven ROI optimization histories., Deep understanding of SEO practices, backlink strategies, and keyword tools., Excellent copywriting skills and a creative eye for social media ad creatives., Familiarity with marketing automation tools (HubSpot, Mailchimp).",
             "Plan, launch, and manage multi-channel paid search and paid social advertising campaigns., Write engaging ad copies and brief designer teams on visual assets required., Monitor analytics dashboards to compile weekly performance reports for clients., Perform A/B tests on landing pages to systematically increase conversion rates.",
             "marketing",
-            "2026-08-15",
-            "https://www.naukri.com/job-listings-digital-marketing-specialist"
+            "2026-08-22",
+            "https://www.naukri.com/digital-marketing-specialist-jobs"
         );
 
         createJob(
@@ -200,8 +200,8 @@ public class DataInitializer implements CommandLineRunner {
             "3+ years building and deploying React Native apps to App Store and Google Play., Proficient in JavaScript/TypeScript, React state management (Redux, Zustand), and React Hooks., Experience bridging native Objective-C/Swift or Java/Kotlin code., Strong debugging and profiling skills for mobile memory leaks or UI lags., Ability to work independently in a remote git workflow.",
             "Build fluid, custom UI screens and native interactions based on mobile designs., Integrate RESTful web APIs and manage local synchronization states., Diagnose bottlenecks and optimize mobile app launch and rendering performance., Deliver well-structured, testable, and highly documented code.",
             "tech",
-            "2026-08-08",
-            "https://www.linkedin.com/jobs/view/987654321"
+            "2026-08-22",
+            "https://www.linkedin.com/jobs/search/?keywords=React%20Native%20Developer"
         );
 
         createJob(
@@ -216,8 +216,8 @@ public class DataInitializer implements CommandLineRunner {
             "Bachelor's degree in IT, Computer Science, or equivalent certificates., 3+ years managing Linux (Ubuntu/CentOS) server environments in production., Good understanding of networking (DNS, SSL, VPN, firewalls) and containerization (Docker)., Knowledge of HIPAA security guidelines and healthcare data safety standards., Scripting skills in Bash or Python for routine automation tasks.",
             "Maintain server uptime, system backups, and deploy patches across production clusters., Enforce rigorous system security guidelines and coordinate regular audit controls., Support development teams with CI/CD deployment pipelines (GitHub Actions)., Troubleshoot database connections and network issues under tight SLA targets.",
             "healthcare",
-            "2026-08-09",
-            "https://www.naukri.com/job-listings-healthcare-sys-admin"
+            "2026-08-21",
+            "https://www.naukri.com/healthcare-system-administrator-jobs"
         );
 
         createJob(
@@ -232,8 +232,8 @@ public class DataInitializer implements CommandLineRunner {
             "8+ years of experience in agency art direction or creative role., Stellar portfolio displaying multi-disciplinary projects (web, print, spatial, video)., Excellent management skills with experience nurturing designers and writers., Proven ability to pitch and present creative concepts to executive clients., Comprehensive knowledge of typography, interactive design, and video production.",
             "Provide high-level art direction and strategic vision on all brand design accounts., Lead brainstorming sessions and supervise creative projects from brief to delivery., Build client relationships and present initial concept ideas with confidence., Mentor team members and coordinate designer assignments based on project schedules.",
             "design",
-            "2026-08-05",
-            "https://www.indeed.com/viewjob?jk=xyz789"
+            "2026-08-21",
+            "https://www.indeed.com/q-Creative-Director-jobs.html"
         );
 
         createJob(
@@ -248,8 +248,8 @@ public class DataInitializer implements CommandLineRunner {
             "Degree in Statistics, Mathematics, Business Analytics, or bootcamp graduate., Solid knowledge of SQL (joins, subqueries, group by operations)., Basic python scripting skills (Pandas, Numpy) for data cleaning., Familiarity with data visualization platforms (PowerBI, Tableau, or Metabase)., Strong analytical curiosity and communication skills.",
             "Query datasets and compile routine reports on product usage and user signup metrics., Build and maintain user-friendly reports and dashboards in PowerBI., Assist in cleaning and prepping unstructured data for statistical modeling., Collaborate with operations teams to document data requirements.",
             "tech",
-            "2026-08-16",
-            "https://www.linkedin.com/jobs/view/junior-data-analyst-pune"
+            "2026-08-20",
+            "https://www.linkedin.com/jobs/search/?keywords=Junior%20Data%20Analyst"
         );
 
         createJob(
@@ -264,8 +264,8 @@ public class DataInitializer implements CommandLineRunner {
             "2+ years of experience in Customer Success or Account Management inside SaaS companies., Excellent active listening, writing, and presentation capabilities., Experience with CRM tools (Salesforce) and ticket desks (Zendesk, Intercom)., Empathetic nature with strong technical problem-solving capabilities., Familiarity with medical software workflows is a strong plus.",
             "Manage client onboarding, helping clinical personnel configure the software settings., Address escalated system questions and coordinate resolution with technical support., Analyze user health metrics to identify account churn risks and organize training., Achieve quarterly targets for account expansion and contract renewals.",
             "support",
-            "2026-08-13",
-            "https://www.indeed.com/viewjob?jk=customer-success-101"
+            "2026-08-20",
+            "https://www.indeed.com/q-Customer-Success-Manager-jobs.html"
         );
 
         System.out.println("JobConnect database seeding complete!");
