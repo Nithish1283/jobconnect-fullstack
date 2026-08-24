@@ -28,30 +28,30 @@ const jobs = [
   },
   {
     id: "job-2",
-    title: "Support Engineer (Entry Level)",
+    title: "Frontend Developer Intern",
     companyId: "comp-2",
     company: "Microsoft",
     location: "Hyderabad, India",
-    type: "Full-time",
+    type: "Internship",
     experience: "Entry Level",
-    salary: "₹8,00,000 - ₹12,00,000",
-    skills: ["Windows Server", "SQL", "Networking", "Troubleshooting", "Active Directory"],
-    description: "Join Microsoft as a Support Engineer. You will solve complex customer cloud environment issues, diagnose server states, and assist enterprise teams.",
+    salary: "₹40,000 - ₹60,000 / month",
+    skills: ["HTML", "CSS", "JavaScript", "React", "TypeScript"],
+    description: "Microsoft is looking for a Frontend Web Development Intern. You will contribute to our user-facing platforms, build responsive elements, and design state routes.",
     requirements: [
-      "Degree in IT, Computer Science, or engineering graduates (0-2 years experience).",
-      "Basic understanding of operating system concepts, networking (TCP/IP), and databases.",
-      "Strong customer service focus and analytical troubleshooting mindset.",
-      "Certifications in Azure or CCNA are a plus but not required."
+      "Currently pursuing Bachelor's or Master's in Computer Science or related fields.",
+      "Strong hands-on foundations in HTML5, CSS3, JavaScript, and React framework.",
+      "Familiarity with version control tools (Git/GitHub) and npm environments.",
+      "Basic creative UI eye and interest in interactive user designs."
     ],
     responsibilities: [
-      "Address technical support cases from enterprise cloud customers.",
-      "Identify server-side software glitches and coordinate solutions with developers.",
-      "Draft technical documentation and knowledge-base guides for clients.",
-      "Provide exceptional support via chat, email, and live debugging calls."
+      "Develop responsive and accessible web layouts for customer dashboards.",
+      "Optimize frontend page elements for speed and desktop cross-compatibility.",
+      "Collaborate with UI designers to build interactive page styles.",
+      "Diagnose design conflicts and write documentation on component libraries."
     ],
-    category: "support",
+    category: "tech",
     postedDate: "2026-08-24",
-    externalUrl: "https://careers.microsoft.com/us/en/search-results?keywords=support%20engineer%20fresher"
+    externalUrl: "https://careers.microsoft.com/us/en/search-results?keywords=frontend%20intern"
   },
   {
     id: "job-3",
@@ -82,30 +82,30 @@ const jobs = [
   },
   {
     id: "job-4",
-    title: "Associate System Engineer",
+    title: "Technical Writer (Part-Time)",
     companyId: "comp-1",
-    company: "TCS (Tata Consultancy Services)",
+    company: "TCS",
     location: "Kolkata, India",
-    type: "Full-time",
+    type: "Part-time",
     experience: "Entry Level",
-    salary: "₹4,00,000 - ₹6,00,000",
-    skills: ["Java", "SQL", "HTML/CSS", "JavaScript", "SDLC"],
-    description: "Kickstart your tech career with TCS as an Associate System Engineer. We provide extensive training on software domains, databases, and enterprise platforms.",
+    salary: "₹1,50,000 - ₹2,50,000",
+    skills: ["Technical Writing", "Documentation", "API Manuals", "Markdown", "Editing"],
+    description: "Join TCS as a Part-Time Technical Writer. You will assist our engineering groups by drafting product documentation, manual tutorials, and editing developer logs.",
     requirements: [
-      "B.E. / B.Tech / MCA graduates with aggregate 60% or above score.",
-      "Basic knowledge of Object-Oriented programming (Java, Python, or C++).",
-      "Familiarity with web technologies (HTML, CSS, JavaScript) and database queries.",
-      "Willingness to learn new frameworks and enterprise tech stacks."
+      "Graduates in English, Communications, IT, or related degree options.",
+      "Superb writing capabilities and attention to structural details.",
+      "Basic understanding of software developer terminology (APIs, databases, coding syntax).",
+      "Familiarity with Markdown editors, MS Word, and documentation platforms."
     ],
     responsibilities: [
-      "Undergo specialized technical training on software development stacks.",
-      "Write clean, documented code modules under senior engineering guidance.",
-      "Perform unit testing and document system user manuals.",
-      "Assist in deploying updates on production environments."
+      "Write and edit comprehensive setup manuals for enterprise platforms.",
+      "Draft clear developer API integration guides based on design notes.",
+      "Structure release update reports and standardize writing styles.",
+      "Coordinate with engineering teams to proofread project guides."
     ],
     category: "tech",
     postedDate: "2026-08-23",
-    externalUrl: "https://www.linkedin.com/jobs/search/?keywords=TCS%20Associate%20System%20Engineer"
+    externalUrl: "https://www.linkedin.com/jobs/search/?keywords=TCS%20Technical%20Writer"
   },
   {
     id: "job-5",
@@ -136,30 +136,30 @@ const jobs = [
   },
   {
     id: "job-6",
-    title: "Project Engineer (Fresher)",
+    title: "QA Manual Tester (Contract)",
     companyId: "comp-1",
     company: "Wipro",
     location: "Chennai, India",
-    type: "Full-time",
+    type: "Contract",
     experience: "Entry Level",
-    salary: "₹3,50,000 - ₹4,80,000",
-    skills: ["C#", ".NET", "SQL", "HTML", "Testing"],
-    description: "Wipro is seeking fresher Project Engineers to assist in building enterprise portal applications. We offer comprehensive training and career path rotation.",
+    salary: "₹30,000 - ₹45,000 / month",
+    skills: ["Manual Testing", "Test Cases", "Bug Tracking", "Jira", "SDLC"],
+    description: "Wipro is seeking a contract QA Manual Tester for client portals. You will execute test scenarios, track software defects in Jira, and verify responsive layouts.",
     requirements: [
-      "Graduates in engineering (any stream) or computer applications (BCA/B.Sc).",
-      "Basic programming understanding and strong logical aptitude.",
-      "Knowledge of database basics (SQL joins and queries).",
-      "Strong adaptability to learn cloud and web engineering tools."
+      "BCA, B.Sc Computer Science, or engineering graduates (0-1 years experience).",
+      "Basic understanding of Software Testing Life Cycle (STLC) and bug logs.",
+      "Familiarity with Jira or similar issue tracking applications.",
+      "Strong analytical attention to detail and logical testing mind."
     ],
     responsibilities: [
-      "Develop system modules in C#/.NET or modern JavaScript frameworks.",
-      "Execute test cases to ensure compliance with product layouts.",
-      "Submit weekly progress reports and coordinate with module leads.",
-      "Maintain code documents and track release versions in Git."
+      "Execute pre-designed manual test scripts across web dashboards.",
+      "Log bugs, capture screenshots, and document steps to reproduce issues in Jira.",
+      "Perform regression tests on deployment modifications.",
+      "Coordinate validation scripts with development coordinators."
     ],
     category: "tech",
     postedDate: "2026-08-22",
-    externalUrl: "https://www.indeed.com/q-Wipro-Project-Engineer-jobs.html"
+    externalUrl: "https://www.indeed.com/q-Wipro-Manual-Tester-jobs.html"
   },
   {
     id: "job-7",
@@ -190,26 +190,26 @@ const jobs = [
   },
   {
     id: "job-8",
-    title: "Frontend Engineer (Entry Level)",
+    title: "UI/UX Design Intern",
     companyId: "comp-2",
     company: "Meta",
     location: "Bengaluru, India",
-    type: "Full-time",
+    type: "Internship",
     experience: "Entry Level",
-    salary: "₹18,00,000 - ₹24,00,000",
-    skills: ["React", "JavaScript", "HTML5", "CSS3", "Git"],
-    description: "Meta is seeking an Entry-Level Frontend Engineer to join our product UI groups. You will help build responsive, high-performance web templates for global users.",
+    salary: "₹50,000 - ₹75,000 / month",
+    skills: ["Figma", "Sketch", "Prototyping", "Wireframing", "User Journeys"],
+    description: "Meta is hosting UI/UX Design Internships. You will help build wireframes, sketch application layouts, and outline interactive journeys.",
     requirements: [
-      "CS/IT degree or equivalent web development portfolios.",
-      "Strong JavaScript skills, with experience using React or Vue.",
-      "Solid knowledge of web styling (CSS Flexbox, CSS Grid) and design consistency.",
-      "Familiarity with version control systems (Git/Github)."
+      "Currently pursuing Design, Human-Computer Interaction, or related degrees.",
+      "Exceptional skills in Figma, Sketch, or Adobe Creative tools.",
+      "Portfolio displaying clean mobile/web design samples.",
+      "Solid knowledge of color grids, typography, and responsive grids."
     ],
     responsibilities: [
-      "Build modular React components matching design specifications.",
-      "Optimize website layout rendering speeds and browser accessibility.",
-      "Collaborate with UI designers on style sheets and flow guidelines.",
-      "Test component displays across various desktop and mobile platforms."
+      "Design wireframes and user flow structures for digital products.",
+      "Build high-fidelity prototypes to conduct user testing iterations.",
+      "Establish and expand internal user design component libraries.",
+      "Present design iterations to engineering and product teams."
     ],
     category: "design",
     postedDate: "2026-08-21",
@@ -244,7 +244,7 @@ const jobs = [
   },
   {
     id: "job-10",
-    title: "Graduate Engineer Trainee",
+    title: "Graduate Engineer Traional",
     companyId: "comp-4",
     company: "HCLTech",
     location: "Noida, India",
@@ -268,6 +268,141 @@ const jobs = [
     category: "tech",
     postedDate: "2026-08-20",
     externalUrl: "https://www.naukri.com/hcl-graduate-engineer-trainee-jobs"
+  },
+  {
+    id: "job-11",
+    title: "Software Engineering Intern",
+    companyId: "comp-1",
+    company: "Netflix",
+    location: "Remote (India)",
+    type: "Internship",
+    experience: "Entry Level",
+    salary: "₹60,000 - ₹85,000 / month",
+    skills: ["Node.js", "Java", "React", "Distributed Systems", "Cloud"],
+    description: "Netflix is offering a remote software engineering internship. Join our streaming operations, optimize routing configurations, and write clean microservices.",
+    requirements: [
+      "Pursuing BS/MS in Computer Science or related quantitative field.",
+      "Proficient in coding with Node.js, Python, or Java.",
+      "Basic knowledge of cloud architecture (AWS) and RESTful API structures.",
+      "Highly self-motivated to work in asynchronous remote project workflows."
+    ],
+    responsibilities: [
+      "Build APIs and database scripts for platform infrastructure backend.",
+      "Write unit tests to maintain product reliability and cover edge bugs.",
+      "Participate in operational design reviews and team sprint syncs.",
+      "Document API endpoints and deploy code changes to sandbox servers."
+    ],
+    category: "tech",
+    postedDate: "2026-08-19",
+    externalUrl: "https://www.linkedin.com/jobs/search/?keywords=Netflix%20Software%20Intern"
+  },
+  {
+    id: "job-12",
+    title: "Data Entry Clerk (Part-Time)",
+    companyId: "comp-3",
+    company: "Tesla",
+    location: "Remote (India)",
+    type: "Part-time",
+    experience: "Entry Level",
+    salary: "₹15,000 - ₹25,000 / month",
+    skills: ["Excel", "Data Entry", "Database Entry", "Typing", "Accuracy"],
+    description: "Tesla is hiring a Part-Time Data Entry Clerk to log system component serials, structure supplier invoices, and update database fields.",
+    requirements: [
+      "High school diploma or recent graduate in any discipline.",
+      "Fast typing speeds (minimum 40 WPM) with high data entry accuracy.",
+      "Solid knowledge of Google Sheets, Excel, and text editors.",
+      "Reliable internet setup to work remotely."
+    ],
+    responsibilities: [
+      "Input supplier and operations logistics data into internal tables.",
+      "Verify data documents against raw scans to correct spelling errors.",
+      "Organize spreadsheet sheets and categorize product serial codes.",
+      "Report system logging issues to database administrators."
+    ],
+    category: "support",
+    postedDate: "2026-08-19",
+    externalUrl: "https://www.indeed.com/q-Tesla-Part-Time-jobs.html"
+  },
+  {
+    id: "job-13",
+    title: "Associate Cloud Consultant",
+    companyId: "comp-5",
+    company: "IBM",
+    location: "Ahmedabad, India",
+    type: "Full-time",
+    experience: "Entry Level",
+    salary: "₹5,00,000 - ₹7,50,000",
+    skills: ["Cloud Computing", "Linux", "Kubernetes", "Shell Scripting", "Networking"],
+    description: "Start as an Associate Cloud Consultant at IBM. You will assist in deploying enterprise clients to hybrid cloud setups and configure Docker modules.",
+    requirements: [
+      "Degree in Computer Science, IT, or related technical domains.",
+      "Basic familiarity with Linux servers, networks, and bash scripting.",
+      "Understand virtualization, containers (Docker), and cloud models.",
+      "Strong presentation capabilities to communicate with client users."
+    ],
+    responsibilities: [
+      "Support senior consultants in migrating customer applications to cloud portals.",
+      "Configure Docker files and monitor deployment server states.",
+      "Diagnose system connection lags and apply patches.",
+      "Draft architecture layouts and client deployment logs."
+    ],
+    category: "tech",
+    postedDate: "2026-08-18",
+    externalUrl: "https://careers.ibm.com/search-results?keywords=fresher"
+  },
+  {
+    id: "job-14",
+    title: "Marketing Coordinator (Contract)",
+    companyId: "comp-1",
+    company: "Salesforce",
+    location: "Mumbai, India",
+    type: "Contract",
+    experience: "Entry Level",
+    salary: "₹35,000 - ₹50,000 / month",
+    skills: ["Email Marketing", "Social Media", "Copywriting", "Content Planning", "Analytics"],
+    description: "Salesforce is seeking a contract Marketing Coordinator. You will draft email newsletters, manage brand social feeds, and log event attendance metrics.",
+    requirements: [
+      "Degree in Marketing, Communications, Business, or related fields.",
+      "Exceptional copywriting skills and eye for engaging social assets.",
+      "Understand email tools (Mailchimp) and basic social media dashboards.",
+      "Strong organization skills and ability to coordinate project schedules."
+    ],
+    responsibilities: [
+      "Draft promotional copy for social feeds and weekly email newsletters.",
+      "Track engagement metrics across campaigns and compile monthly briefs.",
+      "Coordinate visual asset requirements with creative designer teams.",
+      "Organize logistics for brand workshops and webinars."
+    ],
+    category: "marketing",
+    postedDate: "2026-08-18",
+    externalUrl: "https://www.linkedin.com/jobs/search/?keywords=Salesforce%20Marketing%20Fresher"
+  },
+  {
+    id: "job-15",
+    title: "Graphic Design Intern",
+    companyId: "comp-2",
+    company: "Adobe",
+    location: "Noida, India",
+    type: "Internship",
+    experience: "Entry Level",
+    salary: "₹35,000 - ₹45,000 / month",
+    skills: ["Photoshop", "Illustrator", "InDesign", "Typography", "Branding"],
+    description: "Adobe is seeking a creative Graphic Design Intern. You will design brand templates, edit visual icons, and coordinate with illustration groups.",
+    requirements: [
+      "Currently pursuing Graphic Design, Fine Arts, or related programs.",
+      "Expertise using Adobe Photoshop, Illustrator, and InDesign.",
+      "Creative layout portfolio with modern typography design concepts.",
+      "Able to take creative feedback and iterate design drafts."
+    ],
+    responsibilities: [
+      "Design marketing flyers, visual icons, and social media banners.",
+      "Prepare layout files for digital distribution and print production.",
+      "Draft branding visual iterations based on campaign specifications.",
+      "Organize and label digital design assets in common drives."
+    ],
+    category: "design",
+    postedDate: "2026-08-17",
+    externalUrl: "https://www.linkedin.com/jobs/search/?keywords=Adobe%20Design%20Intern"
   }
 ];
 
