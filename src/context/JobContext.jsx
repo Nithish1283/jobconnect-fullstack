@@ -192,6 +192,45 @@ export const JobProvider = ({ children }) => {
     }
   };
 
+  const deleteJob = async (jobId) => {
+    if (!user || user.role !== "employer") {
+      return { success: false, message: "Only employers can delete jobs." };
+    }
+
+    try {
+      if (!token || token === "local-session-token") throw new Error("Offline mode token");
+
+      const response = await fetch(`${API_BASE_URL}/api/jobs/${jobId}`, {
+        method: "DELETE",
+        headers: {
+          "Authorization": token,
+        }
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        await fetchJobsData(); // Refresh list
+        return { success: true };
+      } else {
+        return { success: false, message: data.message || "Failed to delete job." };
+      }
+    } catch (error) {
+      console.warn("Offline fallback: deleting job locally.", error);
+      
+      const updatedJobs = jobs.filter((j) => j.id !== jobId);
+      setJobs(updatedJobs);
+      storage.set("jobconnect_jobs", updatedJobs);
+      
+      // Also clean associated applications locally
+      const updatedApps = applications.filter((app) => app.jobId !== jobId);
+      setApplications(updatedApps);
+      storage.set("jobconnect_applications", updatedApps);
+
+      return { success: true };
+    }
+  };
+
   const applyJob = async (jobId, coverLetter, candidateResumeLink) => {
     if (!user || user.role !== "candidate") {
       return { success: false, message: "Only candidates can apply for jobs." };
@@ -318,6 +357,7 @@ export const JobProvider = ({ children }) => {
         applications,
         loading,
         postJob,
+        deleteJob,
         applyJob,
         saveJob,
         unsaveJob,

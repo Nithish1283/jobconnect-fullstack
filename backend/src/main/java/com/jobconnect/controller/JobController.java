@@ -86,6 +86,35 @@ public class JobController {
         return ResponseEntity.ok(response);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteJob(
+            @RequestHeader("Authorization") String token,
+            @PathVariable Long id) {
+        
+        // Parse user ID from custom token format: token-[userId]-[role]-[timestamp]
+        Long userId;
+        try {
+            String[] parts = token.split("-");
+            userId = Long.parseLong(parts[1]);
+        } catch (Exception e) {
+            return ResponseEntity.status(401).body(Map.of("message", "Invalid or missing session token."));
+        }
+
+        Optional<Job> optJob = jobRepository.findById(id);
+        if (optJob.isEmpty()) {
+            return ResponseEntity.status(404).body(Map.of("message", "Job listing not found."));
+        }
+
+        Job job = optJob.get();
+        // Verify ownership
+        if (!job.getEmployer().getId().equals(userId)) {
+            return ResponseEntity.status(403).body(Map.of("message", "You are not authorized to delete this job."));
+        }
+
+        jobRepository.delete(job);
+        return ResponseEntity.ok(Map.of("success", true, "message", "Job deleted successfully."));
+    }
+
     public static class JobRequest {
         private String title;
         private String location;

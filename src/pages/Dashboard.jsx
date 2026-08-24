@@ -10,6 +10,7 @@ function Dashboard() {
     applications,
     savedJobs,
     postJob,
+    deleteJob,
     updateApplicationStatus,
   } = useJobs();
   const navigate = useNavigate();
@@ -32,6 +33,7 @@ function Dashboard() {
   const [jobDescription, setJobDescription] = useState("");
   const [jobRequirements, setJobRequirements] = useState("");
   const [jobResponsibilities, setJobResponsibilities] = useState("");
+  const [jobExternalUrl, setJobExternalUrl] = useState("");
   const [formError, setFormError] = useState("");
   const [formSuccess, setFormSuccess] = useState("");
 
@@ -72,7 +74,7 @@ function Dashboard() {
   const totalAppsCount = empApps.length;
 
   // Handle post job submit
-  const handlePostJobSubmit = (e) => {
+  const handlePostJobSubmit = async (e) => {
     e.preventDefault();
     setFormError("");
     setFormSuccess("");
@@ -92,9 +94,10 @@ function Dashboard() {
       description: jobDescription,
       requirements: jobRequirements.split(",").map((r) => r.trim()).filter((r) => r.length > 0),
       responsibilities: jobResponsibilities.split(",").map((r) => r.trim()).filter((r) => r.length > 0),
+      externalUrl: jobExternalUrl || null,
     };
 
-    const res = postJob(jobData);
+    const res = await postJob(jobData);
     if (res.success) {
       setFormSuccess("Job posting published successfully!");
       // Reset fields
@@ -107,6 +110,7 @@ function Dashboard() {
       setJobDescription("");
       setJobRequirements("");
       setJobResponsibilities("");
+      setJobExternalUrl("");
 
       setTimeout(() => {
         setShowPostJobModal(false);
@@ -114,6 +118,18 @@ function Dashboard() {
       }, 1500);
     } else {
       setFormError(res.message || "Failed to publish job posting.");
+    }
+  };
+
+  // Handle delete job listing
+  const handleDeleteJob = async (jobId, title) => {
+    if (window.confirm(`Are you sure you want to delete the job listing: "${title}"?`)) {
+      const res = await deleteJob(jobId);
+      if (res.success) {
+        alert("Job listing deleted successfully!");
+      } else {
+        alert(res.message || "Failed to delete job.");
+      }
     }
   };
 
@@ -447,10 +463,18 @@ function Dashboard() {
                             </h4>
                             <p>📍 {job.location} &bull; {job.type}</p>
                           </div>
-                          <div className="employer-job-stats">
+                          <div className="employer-job-stats" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                             <span className="badge badge-primary">
                               {jobAppCount} {jobAppCount === 1 ? "applicant" : "applicants"}
                             </span>
+                            <button
+                              className="btn btn-secondary btn-small"
+                              style={{ padding: "6px 10px", backgroundColor: "#fee2e2", color: "#ef4444", border: "1px solid #fecaca", borderRadius: "6px", cursor: "pointer", fontSize: "0.8rem", fontWeight: "600", transition: "background-color 0.2s" }}
+                              onClick={() => handleDeleteJob(job.id, job.title)}
+                              title="Delete Job Listing"
+                            >
+                              🗑️ Delete
+                            </button>
                           </div>
                         </div>
                       );
@@ -608,6 +632,18 @@ function Dashboard() {
                     value={jobResponsibilities}
                     onChange={(e) => setJobResponsibilities(e.target.value)}
                   ></textarea>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="jobExternalUrl">External Application URL (Optional)</label>
+                  <input
+                    id="jobExternalUrl"
+                    type="url"
+                    className="form-control"
+                    placeholder="e.g. https://www.linkedin.com/jobs/view/... or company careers page"
+                    value={jobExternalUrl}
+                    onChange={(e) => setJobExternalUrl(e.target.value)}
+                  />
                 </div>
               </div>
 
