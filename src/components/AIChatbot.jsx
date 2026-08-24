@@ -14,7 +14,7 @@ function AIChatbot() {
   const [messages, setMessages] = useState([
     {
       sender: "bot",
-      text: "👋 Hello! I am your JobConnect AI Career Coach. Ask me about jobs, upload a resume file (click 📁), or start an interactive **Mock Interview**!"
+      text: "👋 Hello! I am your JobConnect AI Career Coach. Ask me about jobs, upload a resume file (click 📁), or run an **ATS resume compatibility scan** to find suitable jobs and get resume edit tips!"
     }
   ]);
   const [isTyping, setIsTyping] = useState(false);
@@ -79,15 +79,28 @@ function AIChatbot() {
     });
 
     if (!bestJob || highestScore === 0) {
-      return `📊 **ATS Analysis Results**\n\nMatch Score: **0%**\n\nWe couldn't find a strong match with our active job postings. \n\n💡 *Tip*: Make sure to list specific technical skills like **React, Node.js, SQL, Excel, or Figma** in your resume text!`;
+      return `📊 **ATS Compatibility Check Results**\n\n🎯 **Suitable Role**: We couldn't find a strong match with our active job postings based on the current text.\n\n💡 **Suggested Resume Changes to Get Matches**:\n1. Add a **Technical Skills** section listing primary languages (e.g. *React, Node.js, SQL, Java*).\n2. Specify your tools and frameworks clearly.\n3. Make sure keywords match actual job listings.\n\n*Try uploading a file or typing a skill set like 'React, SQL, Python' to see a matching role!*`;
+    }
+
+    // Build the "What changes to make" list based on missing skills
+    let changeSuggestions = "";
+    if (maxMissingSkills.length > 0) {
+      changeSuggestions = `📝 **Suggested Changes to Your Resume**:\n`;
+      maxMissingSkills.forEach((skill, idx) => {
+        if (idx === 0) {
+          changeSuggestions += `• Add **"${skill}"** to your Technical Skills section.\n`;
+        } else if (idx === 1) {
+          changeSuggestions += `• Add a project bullet point explaining how you worked with **"${skill}"** (e.g., *"Engineered database scripts using ${skill} to query large datasets"*).\n`;
+        } else {
+          changeSuggestions += `• Include **"${skill}"** in your profile summary or experience bullets to pass the ATS filter for this role.\n`;
+        }
+      });
+    } else {
+      changeSuggestions = `🎉 **Resume changes**: None! Your resume has 100% of the keywords required for this role. You are ready to apply!`;
     }
 
     // Build response
-    let response = `📊 **ATS Compatibility Check Results**\n\nTarget Role: **${bestJob.title}** at *${bestJob.company}*\n\n🎯 Compatibility Score: **${highestScore}%**\n\n✅ **Matched Skills**: ${maxMatchedSkills.join(", ") || "None"}\n❌ **Missing Keywords (Add these to pass ATS)**: ${maxMissingSkills.join(", ") || "None"}\n\n📝 **Career Coach Feedback**:\n${highestScore >= 80 
-      ? "🌟 Your resume is highly optimized for this role! Go ahead and apply."
-      : highestScore >= 50
-      ? "👍 Good match, but you should add the missing keywords to improve your chances."
-      : "⚠️ Low match. We recommend editing your skills section to include the missing keywords before submitting."}`;
+    let response = `📊 **ATS Resume Check Results**\n\n🎯 **Most Suitable Job**: \n**${bestJob.title}** at *${bestJob.company}* (${bestJob.location})\n\n📈 **Compatibility Score**: **${highestScore}%**\n\n✅ **Matched Keywords**: ${maxMatchedSkills.join(", ") || "None"}\n❌ **Missing Keywords**: ${maxMissingSkills.join(", ") || "None"}\n\n${changeSuggestions}\n\n👉 **Apply Link**: <a href="${bestJob.externalUrl || '#'}" target="_blank" rel="noopener noreferrer">${bestJob.title} Link ↗</a>`;
 
     return response;
   };
