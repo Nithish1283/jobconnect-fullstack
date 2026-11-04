@@ -2,7 +2,12 @@ import React from "react";
 
 function JobFilter({ filters, onChange, onReset, isMobileOpen }) {
   const jobTypes = ["Full-time", "Part-time", "Contract", "Internship", "Remote"];
-  const experienceLevels = ["Entry Level", "Mid Level", "Senior", "Lead"];
+  const experienceLevels = [
+    { id: "Entry Level", label: "🌱 Entry Level / Fresher (0-1 yrs)" },
+    { id: "1 to 3 Years", label: "🚀 1 to 3 Years Experience" },
+    { id: "3 to 5 Years", label: "⚡ 3 to 5 Years Experience" },
+    { id: "Senior Level", label: "🏆 Senior Level (5+ yrs)" },
+  ];
 
   const handleCheckboxChange = (group, value) => {
     const currentValues = filters[group] || [];
@@ -48,14 +53,14 @@ function JobFilter({ filters, onChange, onReset, isMobileOpen }) {
       <div className="filter-group">
         <h4 className="filter-title">Experience Level</h4>
         <div className="filter-options">
-          {experienceLevels.map((level) => (
-            <label key={level} className="filter-checkbox-label">
+          {experienceLevels.map((lvl) => (
+            <label key={lvl.id} className="filter-checkbox-label">
               <input
                 type="checkbox"
-                checked={(filters.experienceLevels || []).includes(level)}
-                onChange={() => handleCheckboxChange("experienceLevels", level)}
+                checked={(filters.experienceLevels || []).includes(lvl.id)}
+                onChange={() => handleCheckboxChange("experienceLevels", lvl.id)}
               />
-              {level}
+              {lvl.label}
             </label>
           ))}
         </div>

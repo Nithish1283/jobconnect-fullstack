@@ -50,6 +50,22 @@ function JobCard({ job, onApplyClick, onPreviewFrame }) {
     job.externalUrl?.includes("internshala") ? "#008bdc" : "#12b886"
   );
 
+  const getExperienceBadge = (exp) => {
+    switch (exp) {
+      case "Entry Level":
+        return { label: "🌱 Entry Level (0-1 yrs)", bg: "#ecfdf5", color: "#059669", border: "#a7f3d0" };
+      case "1 to 3 Years":
+        return { label: "🚀 1 - 3 Years", bg: "#eff6ff", color: "#2563eb", border: "#bfdbfe" };
+      case "3 to 5 Years":
+        return { label: "⚡ 3 - 5 Years", bg: "#faf5ff", color: "#7c3aed", border: "#e9d5ff" };
+      case "Senior Level":
+      default:
+        return { label: "🏆 Senior Level (5+ yrs)", bg: "#fffbeb", color: "#d97706", border: "#fde68a" };
+    }
+  };
+
+  const expBadge = getExperienceBadge(job.experience);
+
   const handleApplyClick = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -173,8 +189,19 @@ function JobCard({ job, onApplyClick, onPreviewFrame }) {
         <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
           💼 {job.type}
         </span>
-        <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-          👨‍💻 {job.experience}
+        <span style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "4px",
+          padding: "2px 8px",
+          borderRadius: "12px",
+          fontSize: "0.76rem",
+          fontWeight: "700",
+          backgroundColor: expBadge.bg,
+          color: expBadge.color,
+          border: `1px solid ${expBadge.border}`
+        }}>
+          {expBadge.label}
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: "4px", color: "var(--primary-color)", fontWeight: "bold" }}>
           💰 {job.salary}

@@ -313,10 +313,11 @@ function LivePortalFrame({ initialJob = null, isEmbedded = false, onClose = null
               value={experience}
               onChange={(e) => setExperience(e.target.value)}
             >
-              <option value="all">Any Experience</option>
-              <option value="entry level">Fresher / Entry Level</option>
-              <option value="mid level">Mid Level (1-4 yrs)</option>
-              <option value="senior">Senior (5+ yrs)</option>
+              <option value="all">All Experience Levels</option>
+              <option value="entry level">🌱 Entry Level / Fresher (0-1 yrs)</option>
+              <option value="1 to 3 years">🚀 1 to 3 Years</option>
+              <option value="3 to 5 years">⚡ 3 to 5 Years</option>
+              <option value="senior level">🏆 Senior Level (5+ yrs)</option>
             </select>
           </div>
 
@@ -347,24 +348,35 @@ function LivePortalFrame({ initialJob = null, isEmbedded = false, onClose = null
 
         {/* Quick Presets */}
         <div className="quick-tags-row">
-          <span className="quick-tag-label">⚡ Live Presets:</span>
-          <button className="quick-tag-chip" onClick={() => handlePresetClick("Fresher")}>
-            🎓 Fresher 2026 Batch
+          <span className="quick-tag-label">🎯 Experience Tier:</span>
+          <button className="quick-tag-chip" onClick={() => { setExperience("entry level"); }}>
+            🌱 Entry Level (0-1 yrs)
           </button>
+          <button className="quick-tag-chip" onClick={() => { setExperience("1 to 3 years"); }}>
+            🚀 1 to 3 Years
+          </button>
+          <button className="quick-tag-chip" onClick={() => { setExperience("3 to 5 years"); }}>
+            ⚡ 3 to 5 Years
+          </button>
+          <button className="quick-tag-chip" onClick={() => { setExperience("senior level"); }}>
+            🏆 Senior Level (5+ yrs)
+          </button>
+          <button className="quick-tag-chip" onClick={() => { setExperience("all"); }}>
+            🌟 All Tiers
+          </button>
+
+          <span className="quick-tag-label" style={{ marginLeft: "6px" }}>⚡ Roles:</span>
           <button className="quick-tag-chip" onClick={() => handlePresetClick("React")}>
-            ⚛️ React & Frontend
+            ⚛️ React
           </button>
           <button className="quick-tag-chip" onClick={() => handlePresetClick("Python")}>
-            🐍 Python & AI/ML
+            🐍 Python & AI
           </button>
           <button className="quick-tag-chip" onClick={() => handlePresetClick("Data Analyst")}>
             📊 Data Analyst
           </button>
-          <button className="quick-tag-chip" onClick={() => handlePresetClick("Internship")}>
-            💼 Paid Internships
-          </button>
           <button className="quick-tag-chip" onClick={() => handlePresetClick("", "Remote")}>
-            🌐 Remote Work
+            🌐 Remote
           </button>
         </div>
       </div>
@@ -492,7 +504,21 @@ function LivePortalFrame({ initialJob = null, isEmbedded = false, onClose = null
                     <div className="portal-meta-badges-row">
                       <span className="portal-meta-pill">📍 {activeJob.location}</span>
                       <span className="portal-meta-pill">💼 {activeJob.type}</span>
-                      <span className="portal-meta-pill">👨‍💻 {activeJob.experience}</span>
+                      <span className="portal-meta-pill" style={{
+                        backgroundColor:
+                          activeJob.experience === "Entry Level" ? "#ecfdf5" :
+                          activeJob.experience === "1 to 3 Years" ? "#eff6ff" :
+                          activeJob.experience === "3 to 5 Years" ? "#faf5ff" : "#fffbeb",
+                        color:
+                          activeJob.experience === "Entry Level" ? "#059669" :
+                          activeJob.experience === "1 to 3 Years" ? "#2563eb" :
+                          activeJob.experience === "3 to 5 Years" ? "#7c3aed" : "#d97706",
+                        fontWeight: "700"
+                      }}>
+                        {activeJob.experience === "Entry Level" ? "🌱 Entry Level (0-1 yrs)" :
+                         activeJob.experience === "1 to 3 Years" ? "🚀 1 to 3 Years" :
+                         activeJob.experience === "3 to 5 Years" ? "⚡ 3 to 5 Years" : "🏆 Senior Level (5+ yrs)"}
+                      </span>
                       <span className="portal-meta-pill highlight">💰 {activeJob.salary}</span>
                       <span className="portal-meta-pill">📅 Posted: {activeJob.postedDate}</span>
                     </div>

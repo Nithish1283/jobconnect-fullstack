@@ -20,6 +20,53 @@ const PORTAL_TABS = [
   { id: "Internshala", name: "Internshala", color: "#008bdc", icon: "IS" },
 ];
 
+const EXPERIENCE_TIERS = [
+  { id: "all", label: "🌟 All Experience Levels", shortLabel: "All", badgeColor: "#6366f1" },
+  { id: "Entry Level", label: "🌱 Entry Level / Fresher (0-1 yrs)", shortLabel: "Entry Level", badgeColor: "#059669" },
+  { id: "1 to 3 Years", label: "🚀 1 to 3 Years Experience", shortLabel: "1 - 3 Yrs", badgeColor: "#2563eb" },
+  { id: "3 to 5 Years", label: "⚡ 3 to 5 Years Experience", shortLabel: "3 - 5 Yrs", badgeColor: "#7c3aed" },
+  { id: "Senior Level", label: "🏆 Senior Level (5+ yrs)", shortLabel: "Senior (5+y)", badgeColor: "#d97706" },
+];
+
+const SECTION_CONFIGS = [
+  {
+    id: "Entry Level",
+    title: "🌱 Entry Level & Fresher Roles (0 - 1 yr exp)",
+    subtitle: "Campus hires, fresh engineering graduates, junior associates, and paid internships",
+    badgeLabel: "0 - 1 Yr Exp",
+    color: "#059669",
+    bgColor: "#ecfdf5",
+    borderColor: "#a7f3d0",
+  },
+  {
+    id: "1 to 3 Years",
+    title: "🚀 1 to 3 Years Experience Roles (Junior / Mid Level)",
+    subtitle: "Associate engineers, backend/frontend devs, QA testers, and data analysts",
+    badgeLabel: "1 - 3 Yrs Exp",
+    color: "#2563eb",
+    bgColor: "#eff6ff",
+    borderColor: "#bfdbfe",
+  },
+  {
+    id: "3 to 5 Years",
+    title: "⚡ 3 to 5 Years Experience Roles (Mid-Senior Level)",
+    subtitle: "Experienced full stack devs, cloud specialists, UI/UX designers, and automation leads",
+    badgeLabel: "3 - 5 Yrs Exp",
+    color: "#7c3aed",
+    bgColor: "#faf5ff",
+    borderColor: "#e9d5ff",
+  },
+  {
+    id: "Senior Level",
+    title: "🏆 Senior Level & Leadership Roles (5+ yrs exp)",
+    subtitle: "Staff engineers, principal cloud architects, solution directors, and technical leads",
+    badgeLabel: "5+ Yrs Exp",
+    color: "#d97706",
+    bgColor: "#fffbeb",
+    borderColor: "#fde68a",
+  },
+];
+
 function Jobs() {
   const { jobs, applyJob } = useJobs();
   const { user } = useAuth();
@@ -41,7 +88,10 @@ function Jobs() {
   // Multi-Portal selection filter
   const [selectedPortal, setSelectedPortal] = useState("all");
 
-  // View Mode: 'grid' or 'split'
+  // Experience Tier selection filter
+  const [selectedExpTier, setSelectedExpTier] = useState("all");
+
+  // View Mode: 'grid', 'sections' (separated view), or 'split'
   const [viewMode, setViewMode] = useState("grid");
   const [selectedFrameJob, setSelectedFrameJob] = useState(null);
   const [showFrameModal, setShowFrameModal] = useState(false);
@@ -178,8 +228,24 @@ function Jobs() {
       }
     }
 
+    // 8. Experience Tier Tab filter (Entry Level, 1-3, 3-5, Senior)
+    if (selectedExpTier !== "all") {
+      if (job.experience !== selectedExpTier) {
+        return false;
+      }
+    }
+
     return true;
   });
+
+  // Dynamic counts for each experience tier
+  const tierCounts = {
+    all: jobs.length,
+    "Entry Level": jobs.filter((j) => j.experience === "Entry Level").length,
+    "1 to 3 Years": jobs.filter((j) => j.experience === "1 to 3 Years").length,
+    "3 to 5 Years": jobs.filter((j) => j.experience === "3 to 5 Years").length,
+    "Senior Level": jobs.filter((j) => j.experience === "Senior Level").length,
+  };
 
   // Sort logic
   const sortedJobs = [...filteredJobs].sort((a, b) => {
@@ -193,6 +259,7 @@ function Jobs() {
   // Reset all filters
   const handleResetFilters = () => {
     setSelectedPortal("all");
+    setSelectedExpTier("all");
     setSidebarFilters({
       types: [],
       experienceLevels: [],
@@ -301,6 +368,45 @@ function Jobs() {
                 </button>
               ))}
             </div>
+
+            {/* Experience Level Tiers Ribbon */}
+            <div style={{ marginTop: "14px", paddingTop: "12px", borderTop: "1px solid rgba(255, 255, 255, 0.15)" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px", flexWrap: "wrap", gap: "8px" }}>
+                <span style={{ fontSize: "0.85rem", fontWeight: "700", color: "#e0e7ff", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                  🎯 Filter By Experience Tier:
+                </span>
+                <span style={{ fontSize: "0.8rem", color: "#c7d2fe" }}>
+                  Separated into Entry Level, 1-3 Yrs, 3-5 Yrs, & Senior Level
+                </span>
+              </div>
+
+              <div className="portal-tabs-wrapper" style={{ marginBottom: 0, paddingBottom: 0 }}>
+                {EXPERIENCE_TIERS.map((tier) => {
+                  const count = tierCounts[tier.id] || 0;
+                  const isActive = selectedExpTier === tier.id;
+                  return (
+                    <button
+                      key={tier.id}
+                      className={`portal-tab-btn ${isActive ? "active" : ""}`}
+                      onClick={() => setSelectedExpTier(tier.id)}
+                      style={isActive ? { backgroundColor: tier.badgeColor, borderColor: tier.badgeColor } : {}}
+                    >
+                      <span>{tier.label}</span>
+                      <span style={{
+                        fontSize: "0.72rem",
+                        fontWeight: "800",
+                        padding: "1px 7px",
+                        borderRadius: "10px",
+                        background: isActive ? "rgba(255,255,255,0.25)" : "#e2e8f0",
+                        color: isActive ? "#ffffff" : "#475569"
+                      }}>
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -348,8 +454,24 @@ function Jobs() {
                     color: viewMode === "grid" ? "#ffffff" : "var(--text-main)",
                     border: "1px solid var(--border-color)"
                   }}
+                  title="Show all jobs in a single grid"
                 >
                   🗂️ Grid
+                </button>
+                <button
+                  onClick={() => setViewMode("sections")}
+                  style={{
+                    padding: "6px 12px",
+                    borderRadius: "6px",
+                    fontSize: "0.82rem",
+                    fontWeight: "700",
+                    background: viewMode === "sections" ? "var(--primary-color)" : "#f1f5f9",
+                    color: viewMode === "sections" ? "#ffffff" : "var(--text-main)",
+                    border: "1px solid var(--border-color)"
+                  }}
+                  title="Separated by Entry Level, 1-3 Yrs, 3-5 Yrs, and Senior Level sections"
+                >
+                  📑 By Experience Level
                 </button>
                 <button
                   onClick={() => setViewMode("split")}
@@ -362,6 +484,7 @@ function Jobs() {
                     color: viewMode === "split" ? "#ffffff" : "var(--text-main)",
                     border: "1px solid var(--border-color)"
                   }}
+                  title="Split screen with live portal browser"
                 >
                   🖥️ Split Frame
                 </button>
@@ -405,6 +528,89 @@ function Jobs() {
                 <button className="btn btn-primary" onClick={handleResetFilters}>
                   Clear All Filters
                 </button>
+              </div>
+            ) : viewMode === "sections" ? (
+              /* Grouped / Separated Experience View */
+              <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
+                {SECTION_CONFIGS.map((section) => {
+                  const sectionJobs = sortedJobs.filter((j) => j.experience === section.id);
+                  // If user selected a specific tier and it's not this one, skip
+                  if (selectedExpTier !== "all" && selectedExpTier !== section.id) {
+                    return null;
+                  }
+                  return (
+                    <div
+                      key={section.id}
+                      style={{
+                        background: "#ffffff",
+                        border: `1px solid ${section.borderColor}`,
+                        borderRadius: "var(--radius-lg)",
+                        padding: "24px 20px",
+                        boxShadow: "0 2px 8px rgba(0,0,0,0.04)"
+                      }}
+                    >
+                      <div style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        flexWrap: "wrap",
+                        gap: "10px",
+                        paddingBottom: "14px",
+                        borderBottom: "1px solid #f1f5f9",
+                        marginBottom: "16px"
+                      }}>
+                        <div>
+                          <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                            <h3 style={{ fontSize: "1.2rem", fontWeight: "800", color: "var(--text-main)" }}>
+                              {section.title}
+                            </h3>
+                            <span style={{
+                              backgroundColor: section.bgColor,
+                              color: section.color,
+                              border: `1px solid ${section.borderColor}`,
+                              padding: "2px 10px",
+                              borderRadius: "12px",
+                              fontSize: "0.75rem",
+                              fontWeight: "700"
+                            }}>
+                              {sectionJobs.length} Openings
+                            </span>
+                          </div>
+                          <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginTop: "3px" }}>
+                            {section.subtitle}
+                          </p>
+                        </div>
+
+                        {selectedExpTier !== section.id && (
+                          <button
+                            className="btn btn-secondary btn-small"
+                            onClick={() => setSelectedExpTier(section.id)}
+                            style={{ fontSize: "0.78rem" }}
+                          >
+                            Filter Only This Tier 🎯
+                          </button>
+                        )}
+                      </div>
+
+                      {sectionJobs.length === 0 ? (
+                        <p style={{ color: "#94a3b8", fontStyle: "italic", fontSize: "0.9rem", padding: "12px 0" }}>
+                          No jobs matching current search/portal filters in this experience tier.
+                        </p>
+                      ) : (
+                        <div className="jobs-list-container">
+                          {sectionJobs.map((job) => (
+                            <JobCard
+                              key={job.id}
+                              job={job}
+                              onApplyClick={handleOpenApplyModal}
+                              onPreviewFrame={handlePreviewInFrame}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             ) : viewMode === "split" ? (
               /* Split View: Left List + Right In-Frame Portal */

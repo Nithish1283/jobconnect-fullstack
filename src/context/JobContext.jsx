@@ -31,6 +31,10 @@ export const JobProvider = ({ children }) => {
     else if (ext.includes("careers.google")) { source = "Google Careers"; portalColor = "#0f9d58"; }
     else if (ext.includes("internshala.com")) { source = "Internshala"; portalColor = "#008bdc"; }
 
+    let exp = dbJob.experience || "Entry Level";
+    if (exp === "Mid Level") exp = "3 to 5 Years";
+    if (exp === "Senior" || exp === "Lead") exp = "Senior Level";
+
     return {
       id: "job-" + dbJob.id,
       dbId: dbJob.id,
@@ -39,7 +43,7 @@ export const JobProvider = ({ children }) => {
       company: dbJob.company,
       location: dbJob.location,
       type: dbJob.type,
-      experience: dbJob.experience,
+      experience: exp,
       salary: dbJob.salary,
       skills: dbJob.skills ? dbJob.skills.split(",").map((s) => s.trim()).filter((s) => s.length > 0) : [],
       description: dbJob.description,

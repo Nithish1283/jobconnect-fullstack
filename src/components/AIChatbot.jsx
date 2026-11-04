@@ -224,6 +224,36 @@ function AIChatbot() {
       return `🌐 **Live Multi-Portal Aggregator Engine**\n\nOur system links live with all top job portals in one frame:\n\n• 🔵 **Naukri.com**: <a href="https://www.naukri.com" target="_blank" rel="noopener noreferrer">Visit Naukri ↗</a>\n• 🟣 **Foundit (Monster)**: <a href="https://www.foundit.in" target="_blank" rel="noopener noreferrer">Visit Foundit ↗</a>\n• 💼 **LinkedIn Jobs**: <a href="https://www.linkedin.com/jobs" target="_blank" rel="noopener noreferrer">Visit LinkedIn ↗</a>\n• 🔴 **Indeed**: <a href="https://www.indeed.com" target="_blank" rel="noopener noreferrer">Visit Indeed ↗</a>\n• 🟢 **Google Careers**: <a href="https://careers.google.com" target="_blank" rel="noopener noreferrer">Visit Google Careers ↗</a>\n• 🏢 **50+ Corporate Sites**: Google, Microsoft, Amazon, Meta, TCS, Infosys, etc.\n\n👉 **View All Sites Inside 1 Frame**: <a href="/live-portal">Open Live Multi-Portal Hub →</a>`;
     }
 
+    // 0.5. Experience Tier Query (Entry Level, 1-3 yrs, 3-5 yrs, Senior)
+    if (query.includes("entry") || query.includes("fresher") || query.includes("1 to 3") || 
+        query.includes("1-3") || query.includes("3 to 5") || query.includes("3-5") || query.includes("senior")) {
+      let targetTier = "";
+      let tierLabel = "";
+      if (query.includes("entry") || query.includes("fresher")) {
+        targetTier = "Entry Level";
+        tierLabel = "🌱 Entry Level / Fresher (0-1 yrs)";
+      } else if (query.includes("1 to 3") || query.includes("1-3")) {
+        targetTier = "1 to 3 Years";
+        tierLabel = "🚀 1 to 3 Years Experience";
+      } else if (query.includes("3 to 5") || query.includes("3-5")) {
+        targetTier = "3 to 5 Years";
+        tierLabel = "⚡ 3 to 5 Years Experience";
+      } else if (query.includes("senior")) {
+        targetTier = "Senior Level";
+        tierLabel = "🏆 Senior Level (5+ yrs)";
+      }
+
+      if (targetTier) {
+        const matches = jobs.filter((j) => j.experience === targetTier);
+        let resp = `🎯 Found **${matches.length} jobs** in the **${tierLabel}** category:\n`;
+        matches.slice(0, 5).forEach((j) => {
+          resp += `\n• **${j.title}** at *${j.company}* (${j.salary}) [${j.source || 'Portal'}]\n👉 <a href="${j.externalUrl || '#'}" target="_blank" rel="noopener noreferrer">Apply on ${j.source || 'Portal'} ↗</a>`;
+        });
+        resp += `\n\n👉 <a href="/jobs">Browse all separated experience levels on the Jobs page →</a>`;
+        return resp;
+      }
+    }
+
     // 1. Resume Helper
     if (query.includes("resume") || query.includes("cv") || query.includes("profile")) {
       return `📝 Here are 3 quick tips to make your resume recruiter-ready:
