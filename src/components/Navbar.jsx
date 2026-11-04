@@ -43,6 +43,25 @@ function Navbar() {
           >
             Find Jobs
           </NavLink>
+          <NavLink
+            to="/live-portal"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+            onClick={() => setMobileOpen(false)}
+          >
+            <span>🌐 Live Portal Hub</span>
+            <span style={{
+              background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+              color: "white",
+              fontSize: "0.65rem",
+              fontWeight: "800",
+              padding: "1px 6px",
+              borderRadius: "10px",
+              letterSpacing: "0.5px"
+            }}>
+              ALL-IN-1
+            </span>
+          </NavLink>
 
           {user && (
             <>

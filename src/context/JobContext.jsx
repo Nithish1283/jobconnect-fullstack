@@ -21,6 +21,16 @@ export const JobProvider = ({ children }) => {
   // Helper to map DB Job entity to React format
   const mapJobEntity = (dbJob) => {
     if (!dbJob) return null;
+    const ext = dbJob.externalUrl || "";
+    let source = "Company Careers";
+    let portalColor = "#12b886";
+    if (ext.includes("naukri.com")) { source = "Naukri"; portalColor = "#275df5"; }
+    else if (ext.includes("foundit.in") || ext.includes("foundit.com")) { source = "Foundit"; portalColor = "#6929c4"; }
+    else if (ext.includes("linkedin.com")) { source = "LinkedIn"; portalColor = "#0a66c2"; }
+    else if (ext.includes("indeed.com")) { source = "Indeed"; portalColor = "#2164f3"; }
+    else if (ext.includes("careers.google")) { source = "Google Careers"; portalColor = "#0f9d58"; }
+    else if (ext.includes("internshala.com")) { source = "Internshala"; portalColor = "#008bdc"; }
+
     return {
       id: "job-" + dbJob.id,
       dbId: dbJob.id,
@@ -38,6 +48,8 @@ export const JobProvider = ({ children }) => {
       category: dbJob.category,
       postedDate: dbJob.postedDate,
       externalUrl: dbJob.externalUrl,
+      source: dbJob.source || source,
+      portalColor: dbJob.portalColor || portalColor,
     };
   };
 
@@ -79,8 +91,8 @@ export const JobProvider = ({ children }) => {
       console.warn("Spring Boot backend offline. Falling back to local storage.", error);
       
       let storedJobs = storage.get("jobconnect_jobs");
-      // Self-healing: if storedJobs has old dead view links, reset cache to load fresh initialJobs
-      if (storedJobs && storedJobs.some(j => j.externalUrl && j.externalUrl.includes("/jobs/view/"))) {
+      // Self-healing: if storedJobs has old dead view links, lacks source info, or has fewer jobs than initialJobs, reset cache
+      if (storedJobs && (storedJobs.some(j => j.externalUrl && j.externalUrl.includes("/jobs/view/")) || storedJobs.length < initialJobs.length || !storedJobs[0]?.source)) {
         storedJobs = null;
       }
       

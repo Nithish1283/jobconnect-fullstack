@@ -1,11 +1,24 @@
 import React, { useState, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { useJobs } from "../context/JobContext";
 import { useAuth } from "../context/AuthContext";
 import SearchBar from "../components/SearchBar";
 import JobFilter from "../components/JobFilter";
 import JobCard from "../components/JobCard";
+import LivePortalFrame from "../components/LivePortalFrame";
 import { validateUrl } from "../utils/validation";
+import "../styles/livePortal.css";
+
+const PORTAL_TABS = [
+  { id: "all", name: "All Portals (24)", color: "#6366f1", icon: "🌐" },
+  { id: "Naukri", name: "Naukri.com", color: "#275df5", icon: "N" },
+  { id: "Foundit", name: "Foundit (Monster)", color: "#6929c4", icon: "F" },
+  { id: "LinkedIn", name: "LinkedIn Jobs", color: "#0a66c2", icon: "in" },
+  { id: "Indeed", name: "Indeed", color: "#2164f3", icon: "I" },
+  { id: "Google Careers", name: "Google Careers", color: "#0f9d58", icon: "G" },
+  { id: "Company Careers", name: "Company Sites", color: "#12b886", icon: "🏢" },
+  { id: "Internshala", name: "Internshala", color: "#008bdc", icon: "IS" },
+];
 
 function Jobs() {
   const { jobs, applyJob } = useJobs();
@@ -24,6 +37,14 @@ function Jobs() {
   };
 
   const queryParams = getQueryParams();
+
+  // Multi-Portal selection filter
+  const [selectedPortal, setSelectedPortal] = useState("all");
+
+  // View Mode: 'grid' or 'split'
+  const [viewMode, setViewMode] = useState("grid");
+  const [selectedFrameJob, setSelectedFrameJob] = useState(null);
+  const [showFrameModal, setShowFrameModal] = useState(false);
 
   // Search parameters
   const [searchFilters, setSearchFilters] = useState({
@@ -150,6 +171,13 @@ function Jobs() {
       }
     }
 
+    // 7. Multi-Portal Source filter (Naukri, Foundit, LinkedIn, etc.)
+    if (selectedPortal !== "all") {
+      if (job.source !== selectedPortal) {
+        return false;
+      }
+    }
+
     return true;
   });
 
@@ -164,6 +192,7 @@ function Jobs() {
 
   // Reset all filters
   const handleResetFilters = () => {
+    setSelectedPortal("all");
     setSidebarFilters({
       types: [],
       experienceLevels: [],
@@ -175,6 +204,16 @@ function Jobs() {
       category: "",
     });
     navigate({ search: "" }, { replace: true });
+  };
+
+  // Preview job inside the live unified portal frame
+  const handlePreviewInFrame = (job) => {
+    setSelectedFrameJob(job);
+    if (viewMode === "split") {
+      // In split view, the frame will automatically focus on this job
+    } else {
+      setShowFrameModal(true);
+    }
   };
 
   // Open Apply modal
@@ -214,10 +253,55 @@ function Jobs() {
 
   return (
     <div className="jobs-page">
-      {/* Header Search Banner */}
+      {/* Header Search Banner & Multi-Portal Selector */}
       <section className="jobs-search-header">
         <div className="container">
           <SearchBar onSearch={handleSearchSubmit} initialFilters={searchFilters} />
+
+          {/* Multi-Portal Selector Ribbon */}
+          <div style={{ marginTop: "16px" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px", flexWrap: "wrap", gap: "8px" }}>
+              <span style={{ fontSize: "0.85rem", fontWeight: "700", color: "#e0e7ff", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                🌐 Live Portals & Career Sources:
+              </span>
+              <Link
+                to="/live-portal"
+                style={{
+                  fontSize: "0.82rem",
+                  color: "#fef08a",
+                  fontWeight: "700",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
+                  background: "rgba(255, 255, 255, 0.15)",
+                  padding: "4px 12px",
+                  borderRadius: "14px",
+                  border: "1px solid rgba(255, 255, 255, 0.25)"
+                }}
+              >
+                ⚡ Open Dedicated Multi-Portal Live Hub ↗
+              </Link>
+            </div>
+
+            <div className="portal-tabs-wrapper" style={{ marginBottom: 0, paddingBottom: 0 }}>
+              {PORTAL_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  className={`portal-tab-btn ${selectedPortal === tab.id ? "active" : ""}`}
+                  onClick={() => setSelectedPortal(tab.id)}
+                  style={selectedPortal === tab.id ? { backgroundColor: tab.color, borderColor: tab.color } : {}}
+                >
+                  <span
+                    className="portal-tab-logo"
+                    style={{ backgroundColor: selectedPortal === tab.id ? "rgba(255,255,255,0.25)" : tab.color }}
+                  >
+                    {tab.icon}
+                  </span>
+                  <span>{tab.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -243,10 +327,58 @@ function Jobs() {
 
           {/* Jobs Feed Content */}
           <main className="jobs-feed">
-            <div className="jobs-feed-header">
+            <div className="jobs-feed-header" style={{ flexWrap: "wrap", gap: "12px" }}>
               <div className="results-count">
-                We found <span>{sortedJobs.length}</span>{" "}
+                Showing <span>{sortedJobs.length}</span>{" "}
                 {sortedJobs.length === 1 ? "job posting" : "job postings"}
+                {selectedPortal !== "all" && ` from ${selectedPortal}`}
+              </div>
+
+              {/* View Mode Switcher */}
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <span style={{ fontSize: "0.82rem", color: "var(--text-muted)", fontWeight: "600" }}>View:</span>
+                <button
+                  onClick={() => setViewMode("grid")}
+                  style={{
+                    padding: "6px 12px",
+                    borderRadius: "6px",
+                    fontSize: "0.82rem",
+                    fontWeight: "600",
+                    background: viewMode === "grid" ? "var(--primary-color)" : "#f1f5f9",
+                    color: viewMode === "grid" ? "#ffffff" : "var(--text-main)",
+                    border: "1px solid var(--border-color)"
+                  }}
+                >
+                  🗂️ Grid
+                </button>
+                <button
+                  onClick={() => setViewMode("split")}
+                  style={{
+                    padding: "6px 12px",
+                    borderRadius: "6px",
+                    fontSize: "0.82rem",
+                    fontWeight: "600",
+                    background: viewMode === "split" ? "var(--primary-color)" : "#f1f5f9",
+                    color: viewMode === "split" ? "#ffffff" : "var(--text-main)",
+                    border: "1px solid var(--border-color)"
+                  }}
+                >
+                  🖥️ Split Frame
+                </button>
+                <Link
+                  to="/live-portal"
+                  style={{
+                    padding: "6px 12px",
+                    borderRadius: "6px",
+                    fontSize: "0.82rem",
+                    fontWeight: "700",
+                    background: "#ecfdf5",
+                    color: "#059669",
+                    border: "1px solid #a7f3d0"
+                  }}
+                >
+                  🌐 Live Hub ↗
+                </Link>
               </div>
 
               <div className="sort-selector">
@@ -268,16 +400,43 @@ function Jobs() {
                 <div className="empty-icon">🔍</div>
                 <h3 className="empty-title">No jobs found matching your criteria</h3>
                 <p className="empty-subtitle">
-                  Try adjusting your keywords, expanding your location settings, or resetting your filter criteria.
+                  Try adjusting your keywords, selecting "All Portals", expanding your location settings, or resetting your filter criteria.
                 </p>
                 <button className="btn btn-primary" onClick={handleResetFilters}>
                   Clear All Filters
                 </button>
               </div>
+            ) : viewMode === "split" ? (
+              /* Split View: Left List + Right In-Frame Portal */
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1.35fr", gap: "20px", alignItems: "flex-start" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "14px", maxHeight: "800px", overflowY: "auto", paddingRight: "6px" }}>
+                  {sortedJobs.map((job) => (
+                    <JobCard
+                      key={job.id}
+                      job={job}
+                      onApplyClick={handleOpenApplyModal}
+                      onPreviewFrame={(j) => setSelectedFrameJob(j)}
+                    />
+                  ))}
+                </div>
+
+                <div style={{ position: "sticky", top: "20px" }}>
+                  <LivePortalFrame
+                    initialJob={selectedFrameJob || sortedJobs[0]}
+                    isEmbedded={true}
+                  />
+                </div>
+              </div>
             ) : (
+              /* Classic Grid View */
               <div className="jobs-list-container">
                 {sortedJobs.map((job) => (
-                  <JobCard key={job.id} job={job} onApplyClick={handleOpenApplyModal} />
+                  <JobCard
+                    key={job.id}
+                    job={job}
+                    onApplyClick={handleOpenApplyModal}
+                    onPreviewFrame={handlePreviewInFrame}
+                  />
                 ))}
               </div>
             )}
@@ -351,6 +510,17 @@ function Jobs() {
                 </div>
               </form>
             )}
+          </div>
+        </div>
+      )}
+      {/* In-Frame Live Portal Modal */}
+      {showFrameModal && selectedFrameJob && (
+        <div className="modal-overlay" style={{ zIndex: 9999 }}>
+          <div style={{ maxWidth: "1200px", width: "95%", maxHeight: "90vh", overflow: "hidden", borderRadius: "16px", background: "white" }}>
+            <LivePortalFrame
+              initialJob={selectedFrameJob}
+              onClose={() => setShowFrameModal(false)}
+            />
           </div>
         </div>
       )}

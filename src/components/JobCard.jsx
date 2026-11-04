@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useJobs } from "../context/JobContext";
 import { useAuth } from "../context/AuthContext";
 
-function JobCard({ job, onApplyClick }) {
+function JobCard({ job, onApplyClick, onPreviewFrame }) {
   const { user } = useAuth();
   const { savedJobs, saveJob, unsaveJob, applications } = useJobs();
   const navigate = useNavigate();
@@ -29,13 +29,26 @@ function JobCard({ job, onApplyClick }) {
   };
 
   const getExternalSiteName = (url) => {
+    if (job.source) return job.source;
     if (!url) return null;
-    if (url.includes("linkedin.com")) return "LinkedIn";
     if (url.includes("naukri.com")) return "Naukri";
+    if (url.includes("foundit.in") || url.includes("foundit.com")) return "Foundit";
+    if (url.includes("linkedin.com")) return "LinkedIn";
     if (url.includes("indeed.com")) return "Indeed";
-    if (url.includes("careers.google") || url.includes("careers.")) return "Company Site";
-    return "External Career Site";
+    if (url.includes("careers.google")) return "Google Careers";
+    if (url.includes("internshala.com")) return "Internshala";
+    if (url.includes("careers.")) return "Company Careers";
+    return "Career Portal";
   };
+
+  const portalBadgeColor = job.portalColor || (
+    job.externalUrl?.includes("naukri.com") ? "#275df5" :
+    job.externalUrl?.includes("foundit") ? "#6929c4" :
+    job.externalUrl?.includes("linkedin.com") ? "#0a66c2" :
+    job.externalUrl?.includes("indeed.com") ? "#2164f3" :
+    job.externalUrl?.includes("google") ? "#0f9d58" :
+    job.externalUrl?.includes("internshala") ? "#008bdc" : "#12b886"
+  );
 
   const handleApplyClick = (e) => {
     e.preventDefault();
@@ -110,14 +123,18 @@ function JobCard({ job, onApplyClick }) {
               {job.company}
               {job.externalUrl && (
                 <span style={{
-                  fontSize: "0.7rem",
-                  backgroundColor: "#e0f2fe",
-                  color: "#0369a1",
-                  padding: "1px 8px",
+                  fontSize: "0.72rem",
+                  backgroundColor: `${portalBadgeColor}15`,
+                  color: portalBadgeColor,
+                  padding: "2px 8px",
                   borderRadius: "12px",
-                  fontWeight: "600",
-                  border: "1px solid #bae6fd"
+                  fontWeight: "700",
+                  border: `1px solid ${portalBadgeColor}40`,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px"
                 }}>
+                  <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: portalBadgeColor }}></span>
                   {getExternalSiteName(job.externalUrl)}
                 </span>
               )}
@@ -174,11 +191,35 @@ function JobCard({ job, onApplyClick }) {
 
       <div style={{
         display: "flex",
-        gap: "12px",
+        gap: "8px",
         borderTop: "1px solid var(--border-color)",
-        paddingTop: "16px",
+        paddingTop: "14px",
         marginTop: "4px"
       }}>
+        <button
+          className="btn btn-secondary btn-small"
+          style={{
+            flex: "0 0 auto",
+            fontSize: "0.8rem",
+            padding: "8px 12px",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px"
+          }}
+          title="Inspect live job details inside the unified portal frame"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (onPreviewFrame) {
+              onPreviewFrame(job);
+            } else {
+              navigate(`/live-portal?jobId=${job.id}`);
+            }
+          }}
+        >
+          🖥️ In-Frame
+        </button>
+
         {!job.externalUrl && (
           <Link
             to={`/jobs/${job.id}`}
@@ -189,10 +230,15 @@ function JobCard({ job, onApplyClick }) {
             Details
           </Link>
         )}
+
         {user?.role !== "employer" && (
           <button
             className={`btn btn-small ${isApplied && !job.externalUrl ? "btn-secondary" : "btn-primary"}`}
-            style={{ flex: 1 }}
+            style={{
+              flex: 1,
+              backgroundColor: job.externalUrl ? portalBadgeColor : undefined,
+              borderColor: job.externalUrl ? portalBadgeColor : undefined
+            }}
             disabled={isApplied && !job.externalUrl}
             onClick={handleApplyClick}
           >

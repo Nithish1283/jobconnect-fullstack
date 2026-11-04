@@ -34,7 +34,7 @@ function Home() {
         <div className="container hero-content">
           <div className="hero-badge">
             <span className="pulse-dot"></span>
-            Over 12,000+ active jobs listed today
+            Integrated with Naukri, Foundit, LinkedIn & 50+ Corporate Career Sites
           </div>
           
           <h1 className="hero-title">
@@ -42,10 +42,56 @@ function Home() {
           </h1>
           
           <p className="hero-subtitle">
-            Search, apply, and land your dream job with JobConnect. The premium, modern platform built to streamline candidate hiring and employer matching.
+            Search, apply, and land your dream job with JobConnect. Unified live meta-aggregator connecting all major job portals and corporate career sites in one frame.
           </p>
 
           <SearchBar onSearch={handleSearchSubmit} />
+        </div>
+      </section>
+
+      {/* Live Multi-Portal Meta Hub Banner */}
+      <section style={{ padding: "0 20px", marginTop: "-30px", marginBottom: "20px", position: "relative", zIndex: 10 }}>
+        <div className="container" style={{
+          background: "linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)",
+          borderRadius: "var(--radius-lg)",
+          padding: "24px 32px",
+          color: "white",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "20px",
+          boxShadow: "0 10px 25px -5px rgba(49, 46, 129, 0.3)"
+        }}>
+          <div>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "rgba(255,255,255,0.15)", padding: "4px 10px", borderRadius: "12px", fontSize: "0.75rem", fontWeight: "700", color: "#a5b4fc", marginBottom: "8px" }}>
+              <span className="pulse-dot" style={{ width: "6px", height: "6px", backgroundColor: "#10b981" }}></span>
+              NEW: ALL SITES IN ONE FRAME
+            </div>
+            <h3 style={{ fontSize: "1.35rem", fontWeight: "800", color: "#ffffff", marginBottom: "4px" }}>
+              Live Multi-Portal Job Hub: Naukri, Foundit, LinkedIn & 50+ MNCs
+            </h3>
+            <p style={{ fontSize: "0.9rem", color: "#c7d2fe", maxWidth: "700px" }}>
+              Don't switch between 10 browser tabs. Search, compare, and apply to live openings across all major portals inside one unified interactive frame.
+            </p>
+          </div>
+          <Link
+            to="/live-portal"
+            className="btn"
+            style={{
+              background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)",
+              color: "white",
+              padding: "12px 24px",
+              fontWeight: "700",
+              borderRadius: "8px",
+              boxShadow: "0 4px 12px rgba(99, 102, 241, 0.4)",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px"
+            }}
+          >
+            Launch Live Portal Frame 🚀
+          </Link>
         </div>
       </section>
 

@@ -217,6 +217,13 @@ function AIChatbot() {
   const generateBotResponse = (msg) => {
     const query = msg.toLowerCase();
 
+    // 0. Live Portal / Naukri / Foundit / LinkedIn / In-Frame query
+    if (query.includes("naukri") || query.includes("foundit") || query.includes("monster") || 
+        query.includes("linkedin") || query.includes("indeed") || query.includes("portal") || 
+        query.includes("frame") || query.includes("all site")) {
+      return `🌐 **Live Multi-Portal Aggregator Engine**\n\nOur system links live with all top job portals in one frame:\n\n• 🔵 **Naukri.com**: <a href="https://www.naukri.com" target="_blank" rel="noopener noreferrer">Visit Naukri ↗</a>\n• 🟣 **Foundit (Monster)**: <a href="https://www.foundit.in" target="_blank" rel="noopener noreferrer">Visit Foundit ↗</a>\n• 💼 **LinkedIn Jobs**: <a href="https://www.linkedin.com/jobs" target="_blank" rel="noopener noreferrer">Visit LinkedIn ↗</a>\n• 🔴 **Indeed**: <a href="https://www.indeed.com" target="_blank" rel="noopener noreferrer">Visit Indeed ↗</a>\n• 🟢 **Google Careers**: <a href="https://careers.google.com" target="_blank" rel="noopener noreferrer">Visit Google Careers ↗</a>\n• 🏢 **50+ Corporate Sites**: Google, Microsoft, Amazon, Meta, TCS, Infosys, etc.\n\n👉 **View All Sites Inside 1 Frame**: <a href="/live-portal">Open Live Multi-Portal Hub →</a>`;
+    }
+
     // 1. Resume Helper
     if (query.includes("resume") || query.includes("cv") || query.includes("profile")) {
       return `📝 Here are 3 quick tips to make your resume recruiter-ready:
@@ -319,6 +326,7 @@ What would you like to explore next?`;
 
           {/* Prompt Buttons Suggestions */}
           <div className="chatbot-prompts">
+            <button className="prompt-btn" onClick={() => handleSend("All job portals in one frame")}>🌐 Live Hub</button>
             <button className="prompt-btn" onClick={() => handleSend("Find developer jobs")}>🔍 Tech Jobs</button>
             <button className="prompt-btn" onClick={() => handleSend("ATS Resume Checker")}>📊 ATS Checker</button>
             <button className="prompt-btn" onClick={() => handleSend("Mock Interview Prep")}>🎙️ Interview Prep</button>
