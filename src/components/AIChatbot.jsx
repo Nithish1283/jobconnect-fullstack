@@ -217,7 +217,13 @@ function AIChatbot() {
   const generateBotResponse = (msg) => {
     const query = msg.toLowerCase();
 
-    // 0. Live Portal / Naukri / Foundit / LinkedIn / In-Frame query
+    // 0. MySQL / SQL / Hibernate / Full Stack Tools Query
+    if (query.includes("mysql") || query.includes("hibernate") || query.includes("sql") ||
+        query.includes("swagger") || query.includes("docker") || query.includes("stack") || query.includes("tools")) {
+      return `🛠️ **MySQL, SQL, Hibernate ORM & Full Stack Tools**\n\nJobConnect includes a complete developer & database workbench:\n• 🐬 **MySQL & Hibernate Monitor**: Live JDBC connection, HikariCP pool & ORM query stats.\n• 🗄️ **SQL & Schema Explorer**: Execute read-only SQL queries & inspect JPA entity tables.\n• ⚡ **REST API & Swagger**: Built-in API tester + Swagger UI (<a href="http://localhost:8080/swagger-ui.html" target="_blank" rel="noopener noreferrer">Swagger ↗</a>).\n• 🐳 **Docker & DevOps**: Ready-to-run \`docker-compose.yml\` & \`setup_mysql.bat\`.\n\n👉 <a href="/tools">Open Stack & DB Tools Workbench →</a>`;
+    }
+
+    // 0.1. Live Portal / Naukri / Foundit / LinkedIn / In-Frame query
     if (query.includes("naukri") || query.includes("foundit") || query.includes("monster") || 
         query.includes("linkedin") || query.includes("indeed") || query.includes("portal") || 
         query.includes("frame") || query.includes("all site")) {

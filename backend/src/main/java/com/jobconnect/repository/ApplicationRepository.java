@@ -14,6 +14,11 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
 
     @Query("SELECT a FROM Application a WHERE a.job.employer.id = :employerId")
     List<Application> findByEmployerId(@Param("employerId") Long employerId);
-    
+
     boolean existsByJobIdAndCandidateId(Long jobId, Long candidateId);
+
+    @Query(value = "SELECT status AS label, COUNT(*) AS total FROM applications GROUP BY status ORDER BY total DESC", nativeQuery = true)
+    List<Object[]> countApplicationsByStatusNative();
+
+    void deleteByJobId(Long jobId);
 }

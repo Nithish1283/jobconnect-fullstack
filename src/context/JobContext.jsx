@@ -148,15 +148,35 @@ export const JobProvider = ({ children }) => {
     loadAll();
   }, [token]);
 
-  // Sync saved jobs locally per user
+  // Sync saved jobs with MySQL backend (with local storage fallback)
   useEffect(() => {
-    if (user && user.role === "candidate") {
-      const storedSaved = storage.get(`jobconnect_saved_jobs_${user.id}`, []);
-      setSavedJobs(storedSaved);
-    } else {
-      setSavedJobs([]);
-    }
-  }, [user]);
+    const syncSavedJobs = async () => {
+      if (user && user.role === "candidate") {
+        if (token && token !== "local-session-token") {
+          try {
+            const res = await fetch(`${API_BASE_URL}/saved-jobs`, {
+              headers: { "Authorization": token },
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.savedJobIds)) {
+                setSavedJobs(data.savedJobIds);
+                storage.set(`jobconnect_saved_jobs_${user.id}`, data.savedJobIds);
+                return;
+              }
+            }
+          } catch {
+            // Fallback to localStorage
+          }
+        }
+        const storedSaved = storage.get(`jobconnect_saved_jobs_${user.id}`, []);
+        setSavedJobs(storedSaved);
+      } else {
+        setSavedJobs([]);
+      }
+    };
+    syncSavedJobs();
+  }, [user, token]);
 
   // Actions
   const postJob = async (jobData) => {
@@ -221,7 +241,8 @@ export const JobProvider = ({ children }) => {
     try {
       if (!token || token === "local-session-token") throw new Error("Offline mode token");
 
-      const response = await fetch(`${API_BASE_URL}/api/jobs/${jobId}`, {
+      const numericJobId = String(jobId).replace("job-", "");
+      const response = await fetch(`${API_BASE_URL}/jobs/${numericJobId}`, {
         method: "DELETE",
         headers: {
           "Authorization": token,
@@ -306,24 +327,46 @@ export const JobProvider = ({ children }) => {
     }
   };
 
-  const saveJob = (jobId) => {
+  const saveJob = async (jobId) => {
     if (!user || user.role !== "candidate") return false;
 
     if (!savedJobs.includes(jobId)) {
       const updatedSaved = [...savedJobs, jobId];
       setSavedJobs(updatedSaved);
       storage.set(`jobconnect_saved_jobs_${user.id}`, updatedSaved);
+
+      if (token && token !== "local-session-token") {
+        try {
+          await fetch(`${API_BASE_URL}/saved-jobs/${jobId}`, {
+            method: "POST",
+            headers: { "Authorization": token },
+          });
+        } catch {
+          // Persisted locally as fallback
+        }
+      }
       return true;
     }
     return false;
   };
 
-  const unsaveJob = (jobId) => {
+  const unsaveJob = async (jobId) => {
     if (!user || user.role !== "candidate") return false;
 
     const updatedSaved = savedJobs.filter((id) => id !== jobId);
     setSavedJobs(updatedSaved);
     storage.set(`jobconnect_saved_jobs_${user.id}`, updatedSaved);
+
+    if (token && token !== "local-session-token") {
+      try {
+        await fetch(`${API_BASE_URL}/saved-jobs/${jobId}`, {
+          method: "DELETE",
+          headers: { "Authorization": token },
+        });
+      } catch {
+        // Persisted locally as fallback
+      }
+    }
     return true;
   };
 

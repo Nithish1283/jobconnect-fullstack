@@ -23,6 +23,7 @@ import Home from "./pages/Home";
 import Jobs from "./pages/Jobs";
 import JobDetails from "./pages/JobDetails";
 import LivePortalHub from "./pages/LivePortalHub";
+import FullStackTools from "./pages/FullStackTools";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
@@ -44,6 +45,7 @@ function App() {
                 <Route path="/jobs" element={<Jobs />} />
                 <Route path="/jobs/:id" element={<JobDetails />} />
                 <Route path="/live-portal" element={<LivePortalHub />} />
+                <Route path="/tools" element={<FullStackTools />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/profile" element={<Profile />} />

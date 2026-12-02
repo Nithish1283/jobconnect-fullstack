@@ -62,6 +62,25 @@ function Navbar() {
               ALL-IN-1
             </span>
           </NavLink>
+          <NavLink
+            to="/tools"
+            className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+            onClick={() => setMobileOpen(false)}
+          >
+            <span>🛠️ Stack & DB Tools</span>
+            <span style={{
+              background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)",
+              color: "white",
+              fontSize: "0.65rem",
+              fontWeight: "800",
+              padding: "1px 6px",
+              borderRadius: "10px",
+              letterSpacing: "0.5px"
+            }}>
+              SQL/ORM
+            </span>
+          </NavLink>
 
           {user && (
             <>

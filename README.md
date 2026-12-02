@@ -7,6 +7,8 @@
 ![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=Hibernate&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
+![Swagger](https://img.shields.io/badge/Swagger_OpenAPI_3-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
 <br/>
@@ -89,12 +91,13 @@ The platform includes localized calibrations for the Indian employment market (I
 
 | Layer | Technologies | Description |
 | :--- | :--- | :--- |
-| **Frontend** | React 19, Vite 8, JavaScript (ES6+), Vanilla CSS | Responsive client with custom UI components and context state |
-| **Routing & State** | React Router DOM, Context API | Client-side routing and synchronized auth/job state |
-| **Backend** | Java 17+, Spring Boot 3.2.0 | RESTful microservice API and request validation |
-| **Data Persistence** | Hibernate, Spring Data JPA | Object-Relational Mapping (ORM) and repository queries |
-| **Database** | MySQL (InnoDB engine, Port 3306) | Relational database schema with relational foreign keys |
-| **Server & Build** | Apache Maven, Embedded Apache Tomcat | Automated dependency resolution and execution scripts |
+| **Frontend** | React 19, Vite 8, JavaScript (ES6+), Vanilla CSS | Responsive client with Live Multi-Portal Hub, Experience Tiers, AI Bot & Stack Tools |
+| **Routing & State** | React Router DOM 7, Context API | Client-side routing and synchronized auth/job state |
+| **Backend** | Java 17+, Spring Boot 3.2.0, Bean Validation | RESTful microservice API, `@RestControllerAdvice`, & request validation |
+| **API & Monitoring** | Swagger / OpenAPI 3 (`springdoc`), Spring Boot Actuator | Interactive `/swagger-ui.html`, `/v3/api-docs`, and `/actuator/health` |
+| **Data Persistence** | Hibernate 6 ORM, Spring Data JPA, JPQL, Native SQL | Object-Relational Mapping, `@CreationTimestamp`, `@Index`, HikariCP pooling |
+| **Database & SQL** | MySQL 8 (InnoDB), `schema.sql`, `seed_data.sql`, H2 Profile | Normalized relational schema, SQL views, stored procedures & analytical queries |
+| **DevOps & Tools** | Docker, Docker Compose, Apache Maven 3.9, `.bat` Scripts | Multi-stage Dockerfiles, `docker-compose.yml`, and `setup_mysql.bat` |
 
 ---
 
@@ -137,10 +140,24 @@ job-portal/
 ---
 
 ### Step 1: Configure MySQL Database
-Make sure MySQL is running on `localhost:3306`.
+Make sure MySQL is running on `localhost:3306` (or run `setup_mysql.bat` to apply `backend/database/schema.sql` & `seed_data.sql`):
 ```sql
 CREATE DATABASE IF NOT EXISTS jobconnect;
 ```
+Or run everything via **Docker Compose** (MySQL 8 + Spring Boot Backend + React Nginx Frontend):
+```bash
+docker-compose up --build
+```
+Or start the backend with the zero-setup **H2 MySQL-compatibility profile**:
+```bash
+cd backend
+mvn spring-boot:run -Dspring-boot.run.profiles=h2
+```
+
+### Full Stack Developer & Database Tools (`/tools`)
+* **Stack & DB Tools Workbench (`http://localhost:5173/tools`)**: Live MySQL & Hibernate ORM monitor, HikariCP pool gauges, JPA Schema explorer, Interactive read-only SQL Query Runner, and REST API tester.
+* **Swagger UI**: `http://localhost:8080/swagger-ui.html`
+* **Spring Actuator Health**: `http://localhost:8080/actuator/health`
 Configure credentials in `backend/src/main/resources/application.properties`:
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/jobconnect?createDatabaseIfNotExist=true
